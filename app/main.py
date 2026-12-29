@@ -21,7 +21,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from jinja2 import pass_context
 
-from . import analyzer, fixes, poster, quiz, vision
+from . import analyzer, fixes, poster, project, quiz, vision
 from .fetcher import FetchError
 from .locales import LANGUAGES, fr
 
@@ -165,6 +165,18 @@ def home(request: Request):
     tips = [(L.POSTER_CHECKS["reach"][0], L.POSTER_CHECKS["reach"][3]), (L.QUIZ["reviews"]["options"]["few"][1], L.QUIZ["reviews"]["step"]),
             (L.POSTER_CHECKS["style_text"][0], L.POSTER_CHECKS["style_text"][3])]
     return templates.TemplateResponse(request, "home.html", {"question": L.QUIZ["maps"], "tips": tips, "waiting": waiting(L), "ai_on": vision.enabled()})
+
+
+@app.get("/projet", response_class=HTMLResponse)
+def project_page(request: Request):
+    """For recruiters, in French and English. A visitor who reads darja sees French here, and darja again elsewhere."""
+    if request.state.L.code not in project.WORDS:
+        request.state.L = fr
+    model = project.numbers(request.state.L.code)
+    if not model:
+        raise HTTPException(404)
+    return templates.TemplateResponse(request, "project.html", {
+        "w": project.WORDS[request.state.L.code], "m": model, "github": project.GITHUB, "linkedin": project.LINKEDIN, "emails": project.EMAILS})
 
 
 @app.get("/site", response_class=HTMLResponse)

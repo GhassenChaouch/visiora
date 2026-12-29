@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{# The words are in app/project.py: this page speaks French and English only. #}
+{% block title %}{{ w.title }} | Visiora{% endblock %}
+{% block description %}{{ w.about }}{% endblock %}
+{% block tone %}how{% endblock %}
+{% block langs %}<nav class="langs" data-page-only aria-label="{{ t("Langue") }}">{% for code, name, html, short in languages if code != "tn" %}<a href="{{ here }}?lang={{ code }}" hreflang="{{ html }}" lang="{{ html }}" aria-label="{{ name }}"{% if code == L.code %} aria-current="true"{% endif %}>{{ short }}</a>{% endfor %}</nav>{% endblock %}
+{% set percent = " %" if L.code == "fr" else "%" %}
+{% macro plot(p, kind) %}
+<div class="{{ kind }}">
+  {% for name in ("human", "ai") %}{% set d = p[name] %}
+  <p class="{{ name }}"><i></i>{{ w[name].format(right=d.right, all=d.all)|tidy }}</p>
+  <svg class="{{ name }}" viewBox="0 0 {{ d.width }} {{ d.height + 3 }}" role="img" aria-label="{{ w.plot }}. {{ w[name].format(right=d.right, all=d.all) }}">
+    {% for x in (0, 25, 50, 75, 100) %}<line class="{{ "mid" if x == 50 }}" x1="{{ x * d.width / 100 }}" x2="{{ x * d.width / 100 }}" y1="0" y2="{{ d.height }}"/>{% endfor %}
+    <line x1="0" x2="{{ d.width }}" y1="{{ d.height }}" y2="{{ d.height }}"/>
+    {% for o in d.dots %}<circle{% if not o.right %} class="wrong"{% endif %} cx="{{ o.x }}" cy="{{ o.y }}" r="{{ d.r if o.right else d.r - 1.5 }}"><title>{{ o.score }}{{ percent }}</title></circle>{% endfor %}
+  </svg>
+  {% endfor %}
+  <p class="scale" aria-hidden="true"><span>0{{ percent }}</span><span>50{{ percent }}</span><span>100{{ percent }}</span></p>
+</div>
+{% endmacro %}
+{% block main %}
+<section class="hero open">
+  <div class="offer"><h1>{{ w.title }}</h1>
+  <p class="lead">{{ w.lead.format(all=m.all)|tidy }}</p>
+  <p class="go"><a class="button" href="{{ github }}">{{ w.code }}</a><a class="button quiet" href="/">{{ w.try }}</a></p>
+  <p class="by">{{ w.by }}</p></div>
+  <figure class="unseen"><h2>{{ w.tested.format(right=m.right, all=m.all)|tidy }}</h2>
+  {{ plot(m.plots[0], "wide") }}{{ plot(m.plots[1], "slim") }}
+  <figcaption>{{ w.dots|tidy }}</figcaption></figure>
+</section>
+
+<section class="way"><h2>{{ w.journey }}</h2>
+  <ol>{% for name, text, tool in w.steps %}<li><h3>{{ name }}</h3><p>{{ text|tidy }}</p><b>{{ tool }}</b></li>{% endfor %}</ol>
+</section>
+
+<section class="learn">
+  <div><h2>{{ w.learned }}</h2><p>{{ w.why.format(all=m.all)|tidy }}</p>
+  <dl class="bars">{% for b in m.weights %}<div><dt>{{ w.names[b.name] }}</dt><dd><svg viewBox="0 0 300 40" role="img" aria-label="{{ b.shown }}"><line x1="150" x2="150" y1="0" y2="40"/>
+    {% set long = b.size * 0.9 %}<rect class="{{ "human" if b.value > 0 else "ai" }}" x="{{ 151 if b.value > 0 else 149 - long }}" y="10" width="{{ long }}" height="20" rx="4"/>
+    <text x="{{ 151 + long + 8 if b.value > 0 else 149 - long - 8 }}" y="26" text-anchor="{{ "start" if b.value > 0 else "end" }}">{{ b.shown }}</text></svg></dd></div>{% endfor %}</dl>
+  <p class="note">{{ w.weights|tidy }}</p></div>
+  <div><h2>{{ w.typical }}</h2>
+  <div class="scroll"><table><thead><tr><td></td><th scope="col">{{ w.modern }}</th><th scope="col">{{ w.crowded }}</th></tr></thead>
+  <tbody>{% for name, good, bad in m.typical %}<tr><th scope="row">{{ w.names[name] }}</th><td>{{ good }}</td><td>{{ bad }}</td></tr>{% endfor %}</tbody></table></div>
+  <h3>{{ w.test }}</h3><p>{{ w.how.format(all=m.all)|tidy }} {{ w.base.format(most=m.most, all=m.all)|tidy }}</p></div>
+</section>
+
+<section class="faq"><h2>{{ w.site }}</h2><div class="prose">{% for p in w.site_text %}<p>{{ p|tidy }}</p>{% endfor %}</div></section>
+
+<section class="looks"><h2>{{ w.built }}</h2>
+  <dl>{% for name, text in w.tools %}<div><dt>{{ name }}</dt><dd>{{ text|tidy }}</dd></div>{% endfor %}</dl>
+</section>
+
+<section class="faq"><h2>{{ w.limits }}</h2><div class="prose"><ul>{% for x in w.limit %}<li>{{ x.format(all=m.all)|tidy }}</li>{% endfor %}</ul><p><b>{{ w.next|tidy }}</b></p></div></section>
+
+<section class="hand"><h2>Ghassen Chaouch</h2>
+  <div>{% for p in w.me %}<p>{{ p|tidy }}</p>{% endfor %}
+  <p class="go"><a class="button" href="{{ linkedin }}">LinkedIn</a><a class="button quiet" href="{{ github }}">GitHub</a></p>
+  <p class="mails">{% for e in emails %}<a href="mailto:{{ e }}">{{ e }}</a>{% endfor %}</p></div>
+</section>
+{% endblock %}

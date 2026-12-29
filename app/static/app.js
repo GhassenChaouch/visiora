@@ -80,7 +80,7 @@ document.querySelectorAll("[data-theme-switch]").forEach((link) => {
   });
 });
 // The language of the page in front of the visitor is the one that counts, even if another tab was opened in another language.
-if (document.querySelector(".langs")) {
+if (document.querySelector(".langs:not([data-page-only])")) {
   const speak = () => { if (!document.hidden) document.cookie = `langue=${say.code}; path=/; max-age=31536000; samesite=lax`; };
   for (const [on, type] of [[window, "pageshow"], [window, "focus"], [document, "visibilitychange"]]) on.addEventListener(type, speak);
 }

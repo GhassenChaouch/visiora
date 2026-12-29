@@ -798,6 +798,24 @@ def test_every_form_carries_its_language():
             assert "?lang={{ L.code }}" in form or 'name="lang" value="{{ L.code }}"' in form or 'action="/atelier' in form or 'method="dialog"' in form, path.name
 
 
+def test_project_page_tells_the_truth(client):
+    """Its numbers match the saved model, in both languages, and darja comes back on the other pages."""
+    from app import project, style
+    trained, m = style.load()["trained_on"], project.numbers()
+    assert (m["right"], m["human"], m["ai"]) == (trained["right_side_unseen"], trained["human"], trained["ai"])
+    assert all(len(p["dots"]) == p["all"] and all(0 <= d["y"] <= p["height"] for d in p["dots"]) for plot in m["plots"] for p in plot.values())
+    for code, title in (("fr", "Comment fonctionne Visiora"), ("en", "How Visiora works")):
+        page = client.get(f"/projet?lang={code}").text
+        assert f'<html lang="{code}"' in page and title in page and project.GITHUB in page and "{" not in page.split("<main")[1]
+        assert page.count("<circle") - 1 == 2 * m["all"]  # two sizes of the graph, and the sun of the header
+    client.get("/?lang=tn")
+    assert '<html lang="fr"' in client.get("/projet").text and '<html lang="ar-TN"' in client.get("/").text
+
+    def shape(x):
+        return {k: shape(v) for k, v in x.items()} if isinstance(x, dict) else [shape(v) for v in x] if isinstance(x, tuple) else bool(x)
+    assert shape(project.WORDS["fr"]) == shape(project.WORDS["en"])
+
+
 def test_dark_is_the_default_and_light_is_remembered(client):
     assert 'data-theme="dark"' in client.get("/").text
     assert 'data-theme="light"' in client.get("/?theme=light").text

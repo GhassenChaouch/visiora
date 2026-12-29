@@ -95,6 +95,8 @@ def main():
         limit = np.percentile(good, 20 if name == "calm" else 80)
         model["examples"][name] = {"good": round(float(np.median(good)), 3), "limit": round(float(limit), 3), "bad": round(float(np.median(bad)), 3)}
     model["trained_on"] = {"human": int(y.sum()), "ai": int((~y).sum()), "right_side_unseen": int(right)}
+    # Shown on the page /projet.
+    model["unseen"] = {name: sorted(int(s) for s, good in zip(unseen, y) if good == side) for name, side in (("human", True), ("ai", False))}
     style.MODEL.write_text(json.dumps(model, indent=1), encoding="utf-8")
     print("Weights:", {n: round(w, 2) for n, w in zip(style.FEATURES, model["weights"])}, "\nExamples:", model["examples"], "\nDone. Restart Visiora to use it.")
 

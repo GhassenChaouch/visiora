@@ -61,6 +61,10 @@ VISIORA_AI_PER_DAY=20            # optional, daily limit to control the cost
 ```
 Test images: `python examples/make_posters.py`.
 
+## How it works (`/projet`)
+
+A page for recruiters, in French and English: how a poster is judged, the results of the style model and the technologies. The words are in `app/project.py`, the numbers come from `app/style_model.json` and follow each new training.
+
 ## Design
 
 Dark mode by default, light mode with the sun/moon button (remembered in the `theme` cookie). Each kind of page has its own colour and object: home is petrol and orange with a magnifier, posters pink with a brush, websites blue with a cursor, visibility green with a map pin. The objects were drawn for Visiora. Colours are at the top of `app/static/style.css`. Font: Figtree, in `app/static/fonts` with its open licence.

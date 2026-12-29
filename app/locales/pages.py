@@ -39,6 +39,7 @@ SENTENCES = [
     ("monsite.tn", "mysite.tn", "monsite.tn"),
     ("concurrent{n}.tn", "competitor{n}.tn", "concurrent{n}.tn"),
     ("vous@exemple.tn", "you@example.tn", "vous@exemple.tn"),
+    ("Comment ça marche", "How it works", "كيفاش يخدم"),
     # Upload box
     ("Choisir mon affiche", "Choose my poster", "اختار الأفيش متاعي"),
     ("JPG, PNG ou WebP, 10 Mo au maximum", "JPG, PNG or WebP, up to 10 MB", "JPG وإلا PNG وإلا ⁨WebP⁩، 10 ميغا بالأكثر"),
