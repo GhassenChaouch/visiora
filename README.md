@@ -1,8 +1,25 @@
 # Visiora
-Free website audit (Google, AI search, visitor experience) that brings in design and SEO clients.
+Free audit tool for small businesses in Tunisia. It checks a poster, a website or a business's online visibility, gives a score out of 10 and shows what to fix first. In French, English and Tunisian darja.
 
-.\.venv\Scripts\Activate.ps1
-python run.py
+![Home page: choose to check a poster, a website or your visibility](docs/home.webp)
+
+**Poster check.** Reads the text, looks for a missing contact or price, and compares the style with modern posters.
+
+![Report for a crowded test poster: 2 out of 10, with the hard-to-read text framed](docs/poster-report.webp)
+
+**Visibility check.** Ten questions, for businesses with or without a website.
+
+![Visibility report for a made-up pastry shop: 7 out of 10](docs/visibility-report.webp)
+
+**On a phone, in Tunisian darja, light mode.**
+
+<img src="docs/phone-darja.webp" width="300" alt="Poster page on a phone, in Tunisian darja, written right to left">
+
+The business and the poster in these pictures are made up.
+
+## Run it
+
+Built with Python (FastAPI), Playwright and SQLite.
 
 ```powershell
 python -m venv .venv
