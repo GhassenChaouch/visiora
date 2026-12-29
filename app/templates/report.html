@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% macro score(s) %}{% if s is not none %}<bdi>{{ s }}/10</bdi>{% else %}–{% endif %}{% endmacro %}
+{% block title %}{{ r.host }} : {{ r.total }}/10 | Visiora{% endblock %}
+{% block nav %}<nav class="tests"><a href="/site">{{ t("Tester un autre site") }}</a></nav>{% endblock %}
+{% block tone %}site{% endblock %}
+{% block main %}
+{% include "_test_mode.html" %}
+<section class="result{% if r.total < 5 %} bad{% elif r.total > 7 %} fine{% endif %}">
+  <div class="big" dir="ltr"><strong>{{ r.total }}</strong><span>/10</span></div>
+  <div><p class="host"><bdi>{{ r.host }}</bdi></p><h1>{{ verdict|tidy }}</h1></div>
+</section>
+<section class="scores" aria-label="{{ t("Notes détaillées") }}">
+  {% for key, (name, question) in categories.items() %}
+  {% set s = r.scores.get(key) %}<div><h2>{{ name|tidy }} <b>{{ score(s) }}</b></h2>{% if s is not none %}<meter min="0" max="10" low="5" high="7" optimum="10" value="{{ s }}">{{ s }}/10</meter>{% endif %}<p>{% if s is not none %}{{ question|tidy }}{% else %}{{ t("Non mesuré dans ce rapport.") }}{% endif %}</p></div>
+  {% endfor %}
+</section>
+<section class="list" id="problemes">
+  <h2>{% if not problems %}{{ t("Aucun problème trouvé") }}{% elif unlocked or test_mode %}{{ n(problems|length, "Votre rapport complet ({n} problème)", "Votre rapport complet ({n} problèmes)") }}{% else %}{{ t("À corriger en premier") }}{% endif %}</h2>
+  {% for p in problems %}
+  <article class="{{ p.status }}"><span class="tag">{{ categories[p.category][0] }}</span><div><h3>{{ p.title|tidy }}</h3><p>{{ p.impact|tidy }}</p></div></article>
+  {% endfor %}
+</section>
+{% set subject = "site" %}{% include "_unlock.html" %}
+{% if contacts %}
+<section class="reach">
+  <h2>{{ t("Moyens de vous contacter") }}</h2>
+  {% set absent = contacts|rejectattr(1)|list %}
+  <p>{% if absent %}{{ t("Introuvables sur les pages analysées : {missing} sur {all}. Vérifiez ceux qui comptent pour votre activité.", missing=absent|length, all=contacts|length) }}{% else %}{{ t("Tous les moyens de contact ont été trouvés.") }}{% endif %}</p>
+  <ul>{% for label, value in contacts if not value %}<li class="no"><b>{{ label }}</b><span>{{ t("Manquant") }}</span></li>{% endfor %}{% for label, value in contacts if value %}<li class="yes"><b>{{ label }}</b><span>{% if value == "oui" %}{{ t("Trouvé") }}{% else %}<bdi>{{ value }}</bdi>{% endif %}</span></li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% if r.has_shots %}
+<section class="views">
+  <h2>{{ t("Ce que voient vos visiteurs") }}</h2>
+  <div><figure><img src="/rapport/{{ audit_id }}/desktop.jpg" width="1366" height="800" alt="{{ t("Capture de {host} sur ordinateur", host=r.host) }}"><figcaption>{{ t("Sur ordinateur") }}</figcaption></figure>
+  <figure><img src="/rapport/{{ audit_id }}/mobile.jpg" width="390" height="780" alt="{{ t("Capture de {host} sur téléphone", host=r.host) }}"><figcaption>{{ t("Sur téléphone") }}</figcaption></figure></div>
+</section>
+{% endif %}
+{% if r.competitors %}
+<section class="versus">
+  <h2>{{ t("Vous et vos concurrents") }}</h2>
+  <div class="scroll" tabindex="0"><table>
+    <thead><tr><th scope="col">{{ t("Site") }}</th><th scope="col">{{ t("Total") }}</th>{% for name, q in categories.values() %}<th scope="col">{{ name|tidy }}</th>{% endfor %}<th scope="col">{{ t("Contacts") }}</th><th scope="col">{{ t("Questions traitées") }}</th><th scope="col">{{ t("Pages analysées") }}</th></tr></thead>
+    <tbody>
+      <tr class="you"><th scope="row"><bdi>{{ r.host }}</bdi> {{ t("(vous)") }}</th><td>{{ score(r.total) }}</td>{% for key in categories %}<td>{{ score(r.scores.get(key)) }}</td>{% endfor %}<td>{{ contacts|selectattr(1)|list|length if contacts else "–" }}</td><td>{{ (r.checks|selectattr("id", "equalto", "questions")|first).data.count }}</td><td>{{ r.site.pages|length }}</td></tr>
+      {% for c in r.competitors %}<tr><th scope="row"><bdi>{{ c.host }}</bdi></th>{% if c.error %}<td colspan="9">{{ t("Analyse impossible.") }} {{ failures[c.error] }}</td>{% else %}<td>{{ score(c.total) }}</td>{% for key in categories %}<td>{{ score(c.scores.get(key)) }}</td>{% endfor %}<td>{{ c.contacts if c.contacts is defined else "–" }}</td><td>{{ c.questions }}</td><td>{{ c.pages }}</td>{% endif %}</tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% if gaps and (unlocked or test_mode) %}<h3>{{ t("Ce qu'ils font déjà et pas vous") }}</h3><ul>{% for g in gaps %}<li><b>{{ g.title }}</b> : <bdi>{{ g.hosts|join(", ") }}</bdi></li>{% endfor %}</ul>
+  {% elif gaps %}<p>{{ n(gaps|length, "Au moins un concurrent fait mieux que vous sur {n} point.", "Au moins un concurrent fait mieux que vous sur {n} points.") }} <a href="#contact">{{ t("Voir le détail dans le rapport complet") }}</a></p>{% endif %}
+</section>
+{% endif %}
+{% include "_passed.html" %}
+<p class="note">{% if r.site %}{{ n(r.site.pages|length, "Analyse automatique de {n} page.", "Analyse automatique de {n} pages.") }}{% else %}{{ t("Analyse automatique d'une seule page.") }}{% endif %} {{ t("Le design est mesuré sur la page d'accueil : lisibilité, taille, clarté. Le goût reste l'affaire d'un designer. La sécurité est vérifiée de l'extérieur, sans test d'intrusion : une bonne note ne garantit pas l'absence de faille. Les notes mesurent si votre site est prêt à être trouvé et compris. Elles ne mesurent ni votre position sur Google, ni si une IA vous recommande déjà.") }}</p>
+{% endblock %}

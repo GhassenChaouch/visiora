@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Brief pour l'affiche | Visiora{% endblock %}
+{% block nav %}<a href="/atelier">Retour à l'atelier</a>{% endblock %}
+{% block foot %}{% endblock %}
+{% block langs %}{% endblock %}
+{% block main %}
+<section class="desk"><h1>{{ r.host }} : {{ r.total }}/10</h1>
+<p>Image reçue : {{ r.size[0] }} x {{ r.size[1] }} px. <a href="/rapport/{{ audit_id }}">Voir le rapport client</a> · <a href="/rapport/{{ audit_id }}/poster.jpg">Voir l'affiche</a></p>
+{% if r.use %}<p>Usage prévu : {{ uses[r.use]|lower }}.</p>{% endif %}
+<article class="fix"><h2>Brief pour le designer</h2><div class="codehead"><h3>À copier</h3><button type="button" data-copy="brief">Copier</button></div>
+<pre id="brief" tabindex="0">{% if r.ai %}{% for b in r.ai.brief %}- {{ b }}
+{% endfor %}{% for e in r.ai.text_errors %}- Faute à vérifier : {{ e }}
+{% endfor %}{% for m in r.ai.missing %}- À demander au client : {{ m }}
+{% endfor %}{% endif %}{% for p in problems if p.fix %}- {{ p.title }} : {{ p.fix }}{% if p.data and p.data.sample %} (exemple : « {{ p.data.sample }} »){% endif %}
+{% endfor %}{% if not r.ai %}- Orthographe, style et allure IA : à juger à l'œil.
+{% endif %}</pre></article>
+{% if r.lines %}<article class="fix"><h2>Texte lu sur l'affiche</h2><p>Lecture automatique, souvent sans accents. À vérifier sur l'image.</p>
+<pre tabindex="0">{% for l in r.lines %}{{ l.text if l.known else "[illisible pour notre lecteur]" }}
+{% endfor %}</pre></article>{% endif %}
+</section>
+{% endblock %}

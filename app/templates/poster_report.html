@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Votre affiche") }} : {{ r.total }}/10 | Visiora{% endblock %}
+{% block nav %}<nav class="tests"><a href="/affiche">{{ t("Tester une autre affiche") }}</a></nav>{% endblock %}
+{% block tone %}poster{% endblock %}
+{% block main %}
+{% set hard = (r.lines or [])|selectattr("hard", "defined")|selectattr("hard")|list %}
+{% include "_test_mode.html" %}
+<div class="poster">
+  <figure>
+    {% if hard and r.shown %}{% set zoom = [1, 460 / r.shown[1]]|min %}<svg viewBox="0 0 {{ r.shown[0] }} {{ r.shown[1] }}" width="{{ (r.shown[0] * zoom)|int }}" height="{{ (r.shown[1] * zoom)|int }}" role="img" aria-label="{{ t("Votre affiche, avec les textes difficiles à lire encadrés") }}">
+      <image href="/rapport/{{ audit_id }}/poster.jpg" width="{{ r.shown[0] }}" height="{{ r.shown[1] }}"/>
+      {% for l in hard %}<rect x="{{ l.box[0] - 2 }}" y="{{ l.box[1] - 2 }}" width="{{ l.box[2] + 4 }}" height="{{ l.box[3] + 4 }}"/>{% endfor %}
+    </svg><figcaption>{{ t("Encadré : texte difficile à lire.") }}</figcaption>
+    {% else %}<img src="/rapport/{{ audit_id }}/poster.jpg" alt="{{ t("Votre affiche") }}">{% endif %}
+  </figure>
+  <div class="remarks">
+  <section class="result{% if r.total < 5 %} bad{% elif r.total > 7 %} fine{% endif %}">
+    <div class="big" dir="ltr"><strong>{{ r.total }}</strong><span>/10</span></div>
+    <div>{% if r.modern is defined and r.modern is not none %}<p class="host">{{ t("<b>{percent} %</b> de style moderne", percent=r.modern) }}</p>{% endif %}<h1>{{ verdict|tidy }}</h1>
+    {% if hired %}<p class="asked">{{ t("Demande envoyée. Notre designer vous contactera bientôt.") }}</p>{% else %}<a class="button" href="#contact" data-dialog="hire">{{ t("Engager un designer") }}</a>{% endif %}</div>
+  </section>
+<section class="scores" aria-label="{{ t("Notes détaillées") }}">
+  {% for key, (name, question) in categories.items() if r.scores.get(key) is not none %}{% set s = r.scores[key] %}
+  <div><h2>{{ name|tidy }} <b><bdi>{% if key == "modern" %}{{ r.modern }}%{% else %}{{ s }}/10{% endif %}</bdi></b></h2><meter min="0" max="10" low="5" high="7" optimum="10" value="{{ s }}">{{ s }}/10</meter><p>{{ question|tidy }}</p></div>
+  {% endfor %}
+</section>
+{% if r.lines is defined and not r.readable and not r.ai %}<p class="thanks">{{ t("Nous n'avons pas pu lire tout le texte : notre lecteur ne connaît ni l'arabe ni certaines polices décoratives. Vérifiez vous-même que l'offre, le prix et le contact sont bien visibles.") }}</p>{% endif %}
+<section class="list" id="problemes">
+  <h2>{% if not problems %}{{ t("Aucun problème trouvé") }}{% elif everything %}{{ n(problems|length, "Votre rapport complet ({n} problème)", "Votre rapport complet ({n} problèmes)") }}{% else %}{{ t("À corriger en premier") }}{% endif %}</h2>
+  {% for p in problems %}<article class="{{ p.status }}"><span class="tag">{{ categories[p.category][0] }}</span><div><h3>{{ p.title|tidy }}</h3><p>{{ p.impact|tidy }}</p>{% if p.data and p.data.sample %}<p class="note">{{ t("Par exemple : « <bdi>{sample}</bdi> »", sample=p.data.sample) }}</p>{% endif %}{% if p.fix %}<p class="step"><b>{{ t("Pour l'améliorer :") }}</b> {{ p.fix|tidy }}</p>{% endif %}</div></article>{% endfor %}
+</section>
+{% if problems and not hired %}<p class="next">{{ t("Pas le temps de la refaire vous-même ?") }} <a class="button" href="#contact" data-dialog="hire">{{ t("Engager un designer") }}</a></p>{% endif %}
+</div></div>
+{% if r.ai and everything %}
+<section class="list notes">
+  {% for title, items in ((t("Fautes à vérifier"), r.ai.text_errors), (t("Informations manquantes"), r.ai.missing), (t("À garder"), r.ai.strengths)) if items %}<div><h3>{{ title }}</h3><ul class="plain">{% for i in items %}<li>{{ i }}</li>{% endfor %}</ul></div>{% endfor %}
+</section>
+{% endif %}
+{% if not hired %}
+<dialog id="hire" aria-labelledby="hire-title" {% if error and wants %}data-show{% endif %}>
+  <form method="post" action="/rapport/{{ audit_id }}?lang={{ L.code }}">
+    <h2 id="hire-title">{{ t("Engager un designer") }}</h2>
+    <p>{{ t("Laissez un contact. Nous regardons votre affiche et vous écrivons pour en parler, sans engagement.") }}</p>
+    <input type="hidden" name="wants" value="designer">
+    <label for="hwa">WhatsApp</label><input id="hwa" name="whatsapp" type="tel" dir="ltr" autocomplete="tel" placeholder="20 123 456" value="{{ form.whatsapp or '' }}">
+    <label for="hem">{{ t("ou e-mail") }}</label><input id="hem" name="email" type="email" dir="ltr" autocomplete="email" placeholder="{{ t("vous@exemple.tn") }}" value="{{ form.email or '' }}">
+    <label class="check"><input type="checkbox" name="consent" value="1" required> {{ t("J'accepte que Visiora me contacte au sujet de cette affiche.") }}</label>
+    {% if error and wants %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <div class="choices"><button>{{ t("Envoyer ma demande") }}</button><button type="button" class="quiet" data-close>{{ t("Fermer") }}</button></div>
+  </form>
+</dialog>
+{% endif %}
+{% set subject = "affiche" %}{% include "_unlock.html" %}
+{% include "_passed.html" %}
+<section class="list small">
+  <h2>{{ t("Fait-elle penser à une IA ?") }}</h2>
+  {% if r.ai %}<p>{{ looks[r.ai.ai_look] }}.</p>{% endif %}
+  {% if r.trace.level %}<p>{% if r.trace.level == "full" %}{{ t("Le fichier indique lui-même une création par IA ({source}).", source=L.value(r.trace.source)) }}{% else %}{{ t("Le fichier indique lui-même qu'une partie de l'image a été créée par IA ({source}).", source=L.value(r.trace.source)) }}{% endif %}</p>{% elif not r.ai %}<p>{{ t("Le fichier ne contient aucune trace d'un générateur d'images. Cela ne prouve rien : les réseaux sociaux et les messageries les effacent souvent.") }}</p>{% endif %}
+  {% if r.ai and r.ai.ai_evidence %}<ul class="plain">{% for e in r.ai.ai_evidence %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  <p class="note">{% if r.ai %}{{ t("C'est une impression visuelle, pas une preuve.") }} {% endif %}{{ t("Utiliser l'IA n'est pas un défaut : le risque est de ressembler à tout le monde ou de laisser passer des erreurs.") }}</p>
+</section>
+<p class="note">{% if r.ai %}{{ t("Analyse automatique, aidée par une IA : elle peut se tromper. Un designer relit l'affiche avant toute proposition.") }}{% else %}{{ t("Analyse automatique : elle peut mal lire un mot ou manquer une information. Le style moderne compare le texte, l'espace, les détails et les couleurs avec nos exemples. L'orthographe et la beauté demandent l'œil d'un designer.") }}{% endif %}</p>
+{% endblock %}

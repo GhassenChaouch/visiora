@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Vos clients vous trouvent-ils ?") }} | Visiora{% endblock %}
+{% block description %}{{ t("Dix questions sur Google Maps, WhatsApp, les avis et vos affiches. Une note sur 10 et les premières choses à corriger, avec ou sans site web.") }}{% endblock %}
+{% block tone %}quiz{% endblock %}
+{% block main %}
+<section class="hero short">
+  <div class="offer"><h1>{{ t("Vos clients vous trouvent-ils ?") }}</h1>
+  <p class="lead">{{ t("Dix questions, avec ou sans site web. Comptez environ 2 minutes.") }}</p></div>
+  <img class="loupe" src="/static/pin.webp" width="477" height="702" alt="">
+</section>
+<form class="quiz" method="post" action="/visibilite?lang={{ L.code }}" data-busy="{{ t("Calcul de la note…") }}">
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <div class="who">
+    <div><label for="name">{{ t("Nom de votre commerce") }}</label><input id="name" name="name" value="{{ answers.name or '' }}" maxlength="80" autocomplete="organization" required></div>
+    <div><label for="activity">{{ t("Activité et ville (facultatif)") }}</label><input id="activity" name="activity" value="{{ answers.activity or '' }}" maxlength="80" placeholder="{{ t("Pâtisserie, Sousse") }}" autocomplete="off"></div>
+  </div>
+  {% for key, (name, about) in categories.items() %}
+  <h2>{{ about|tidy }}</h2>
+  {% for id, q in questions.items() if layout[id][0] == key %}
+  <fieldset{% if error and answers[id] not in q.options %} class="missing"{% endif %}>
+    <legend>{{ q.ask|tidy }}</legend>
+    {% if q.hint %}<p class="note">{{ q.hint|tidy }}</p>{% endif %}
+    {% for option, (label, _) in q.options.items() %}<label><input type="radio" name="{{ id }}" value="{{ option }}" required {{ 'checked' if answers[id] == option }}> {{ label }}</label>{% endfor %}
+  </fieldset>
+  {% endfor %}{% endfor %}
+  <p class="note">{{ t("Gratuit et sans inscription. Vos réponses sont gardées pour afficher votre rapport.") }}</p>
+  <div class="finish"><p data-progress aria-live="polite"></p><button>{{ t("Voir ma note") }}</button></div>
+</form>
+{% endblock %}

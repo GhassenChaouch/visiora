@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ r.name }} : {{ r.total }}/10 | Visiora{% endblock %}
+{% block nav %}<nav class="tests"><a href="/visibilite">{{ t("Refaire le test") }}</a></nav>{% endblock %}
+{% block tone %}quiz{% endblock %}
+{% block main %}
+{% include "_test_mode.html" %}
+<section class="result{% if r.total < 5 %} bad{% elif r.total > 7 %} fine{% endif %}">
+  <div class="big" dir="ltr"><strong>{{ r.total }}</strong><span>/10</span></div>
+  <div><p class="host"><bdi>{{ r.name }}</bdi>{% if r.activity %} · <bdi>{{ r.activity }}</bdi>{% endif %}</p><h1>{{ verdict|tidy }}</h1></div>
+</section>
+<section class="scores" aria-label="{{ t("Notes détaillées") }}">
+  {% for key, (name, question) in categories.items() %}{% set s = r.scores[key] %}
+  {% if s is not none %}<div><h2>{{ name|tidy }} <b><bdi>{{ s }}/10</bdi></b></h2><meter min="0" max="10" low="5" high="7" optimum="10" value="{{ s }}">{{ s }}/10</meter><p>{{ question|tidy }}</p></div>{% endif %}
+  {% endfor %}
+</section>
+<section class="list" id="problemes">
+  <h2>{% if not problems %}{{ t("Aucun problème trouvé") }}{% elif everything %}{{ n(problems|length, "Votre rapport complet ({n} problème)", "Votre rapport complet ({n} problèmes)") }}{% else %}{{ t("À corriger en premier") }}{% endif %}</h2>
+  {% for p in problems %}<article class="{{ p.status }}"><span class="tag">{{ categories[p.category][0] }}</span><div><h3>{{ p.title|tidy }}</h3><p>{{ p.impact|tidy }}</p><p class="step"><b>{{ t("Premier pas :") }}</b> {{ p.step|tidy }}</p></div></article>{% endfor %}
+</section>
+{% set subject = "visibilité" %}{% include "_unlock.html" %}
+{% include "_passed.html" %}
+{% if r.answers.website != "no" or r.answers.posters != "none" %}
+<p class="next">{{ t("Pour aller plus loin :") }} {% if r.answers.website != "no" %}<a href="/site">{{ t("Tester un site") }}</a>{% endif %} {% if r.answers.posters != "none" %}<a href="/affiche">{{ t("Tester une affiche") }}</a>{% endif %}</p>
+{% endif %}
+<p class="note">{{ t("Cette note vient de vos réponses. Nous n'avons rien vérifié en ligne.") }}</p>
+{% endblock %}

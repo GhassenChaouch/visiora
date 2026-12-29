@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block scripts %}<script src="/static/wait.js" defer></script>{% endblock %}
+{% block main %}
+<section class="hero">
+  <div class="offer">
+    <h1>{{ t("Qu'est-ce qui freine vos clients ?") }}</h1>
+    <p class="lead">{{ t("Recevez une note sur 10 et les premières choses à corriger. C'est gratuit.") }}</p>
+  </div>
+  <img class="loupe" src="/static/loupe.webp" width="763" height="643" alt="">
+  <div class="starter" id="tests">
+    <p id="pick">{{ t("Que voulez-vous tester ?") }}</p>
+    <input type="radio" name="test" id="t-poster" checked aria-describedby="pick"><label for="t-poster">{{ t("Mon affiche") }}</label>
+    <input type="radio" name="test" id="t-site" aria-describedby="pick"><label for="t-site">{{ t("Mon site web") }}</label>
+    <input type="radio" name="test" id="t-quiz" aria-describedby="pick"><label for="t-quiz">{{ t("Ma visibilité") }}</label>
+    <form class="p-poster" method="post" action="/affiche?lang={{ L.code }}" enctype="multipart/form-data" data-wait="wait-poster" data-busy="{{ t("Lecture en cours…") }}">{% include "_drop.html" %}</form>
+    <form class="p-site" method="post" action="/analyse?lang={{ L.code }}" data-wait="wait-site" data-busy="{{ t("Analyse en cours, jusqu'à une minute…") }}">
+      <label for="url">{{ t("Adresse de votre site") }}</label>
+      <input id="url" name="url" dir="ltr" placeholder="{{ t("monsite.tn") }}" inputmode="url" autocapitalize="none" autocomplete="url" spellcheck="false" required>
+      <p class="note">{{ t("Nous l'ouvrons comme un client, sur téléphone et sur ordinateur. Nous vérifions aussi ce que Google et ChatGPT peuvent y lire.") }}</p>
+      <button>{{ t("Tester mon site") }}</button>
+    </form>
+    <form class="p-quiz" method="get" action="/visibilite"><input type="hidden" name="lang" value="{{ L.code }}">
+      <fieldset><legend>{{ question.ask|tidy }}</legend>
+      {% for option, (label, _) in question.options.items() %}<label><input type="radio" name="maps" value="{{ option }}" required> {{ label }}</label>{% endfor %}</fieldset>
+      <button>{{ t("Continuer le test") }}</button>
+      <p class="note">{{ t("Dix questions, avec ou sans site web. Comptez environ 2 minutes.") }}</p>
+    </form>
+  </div>
+</section>
+
+<section class="tips" aria-labelledby="tips">
+  <h2 id="tips">{{ t("Des conseils à appliquer le jour même") }}</h2>
+  <p>{{ t("Chaque problème de votre rapport vient avec une explication simple. En voici trois.") }}</p>
+  <dl>{% for problem, fix in tips %}<div><dt>{{ problem|tidy }}</dt><dd>{{ fix|tidy }}</dd></div>{% endfor %}</dl>
+</section>
+
+<section class="hand" aria-labelledby="hand">
+  <h2 id="hand">{{ t("Pas le temps de tout corriger ?") }}</h2>
+  <div><p>{{ t("Nous pouvons le faire pour vous : une nouvelle affiche, un site, votre place sur Google ou un plan marketing.") }}</p>
+  <p>{{ t("Faites d'abord le test, puis laissez votre WhatsApp ou votre e-mail dans le rapport. Cela ne vous engage à rien.") }}</p>
+  <a class="button" href="#tests">{{ t("Commencer un test") }}</a></div>
+</section>
+
+<section class="faq" aria-labelledby="faq">
+  <h2 id="faq">{{ t("Bon à savoir") }}</h2>
+  <div>
+    <details><summary>{{ t("Pourquoi est-ce gratuit ?") }}</summary><p>{{ t("Nous vendons des affiches, des sites et des plans marketing. Le test vous aide à savoir si vous en avez besoin. Rien ne vous oblige à acheter.") }}</p></details>
+    <details><summary>{{ t("Que devient mon image ?") }}</summary><p>{{ t("Une copie est gardée pour afficher votre rapport.") }}{% if ai_on %} {{ t("Elle est aussi envoyée à un service d'IA (Anthropic) pour l'analyse.") }}{% endif %} {{ t("Toute personne qui a le lien du rapport peut le voir.") }}</p></details>
+    <details><summary>{{ t("Faut-il laisser un numéro ?") }}</summary><p>{{ t("Non, pas pour voir votre note et les premiers problèmes. Nous demandons un contact pour ouvrir le rapport complet.") }}</p></details>
+    <details><summary>{{ t("Visiora lit-il les affiches en arabe ?") }}</summary><p>{{ t("Pas encore. Il lit le français et l'anglais. S'il ne peut pas lire un texte, votre rapport vous le dit.") }}</p></details>
+    <details><summary>{{ t("La note dit-elle si mon affiche est belle ?") }}</summary><p>{{ t("Pas tout à fait. Visiora compare le texte, l'espace, les détails et les couleurs avec des affiches modernes. Une affiche simple peut avoir une bonne note sans être belle.") }}</p></details>
+  </div>
+</section>
+{% with kind = "poster", watching = waiting.poster, advice = waiting.advice %}{% include "_wait.html" %}{% endwith %}
+{% with kind = "site", watching = waiting.site, advice = waiting.advice %}{% include "_wait.html" %}{% endwith %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Corrections pour {{ r.host }} | Visiora{% endblock %}
+{% block nav %}<a href="/atelier">Retour à l'atelier</a>{% endblock %}
+{% block foot %}{% endblock %}
+{% block langs %}{% endblock %}
+{% block main %}
+<section class="desk"><h1>{{ r.host }} : {{ r.total }}/10</h1>
+<p>Corrections préparées, par ordre d'importance. Remplacez chaque [À COMPLÉTER] et relisez avant de livrer. <a href="/rapport/{{ audit_id }}">Voir le rapport client</a></p>
+{% if missing %}<h2>Contacts manquants</h2><p>{{ missing|join(", ") }}. À demander au client, puis à ajouter en bas de chaque page.</p>{% endif %}
+{% if r.has_shots %}<p><a href="/rapport/{{ audit_id }}/desktop.jpg">Capture ordinateur</a> · <a href="/rapport/{{ audit_id }}/mobile.jpg">Capture téléphone</a></p>{% endif %}
+{% if gaps %}<h2>Arguments face aux concurrents</h2><ul>{% for g in gaps %}<li><b>{{ g.title }}</b> : {{ g.hosts|join(", ") }}</li>{% endfor %}</ul>{% endif %}
+{% for i in items %}<article class="fix"><h2>{{ i.title }}</h2><p>{{ i.impact }}</p><div class="codehead"><h3>{{ i.fix.title }}</h3><button type="button" data-copy="fix-{{ i.id }}">Copier</button></div><pre id="fix-{{ i.id }}" tabindex="0">{{ i.fix.code }}</pre></article>{% else %}<p>Rien à corriger.</p>{% endfor %}
+</section>
+{% endblock %}

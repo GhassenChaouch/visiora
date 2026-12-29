@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Testez votre affiche avant de la publier") }} | Visiora{% endblock %}
+{% block description %}{{ t("Contact oublié, texte trop petit, couleurs qui se confondent : testez gratuitement votre affiche avant de la publier ou de l'imprimer.") }}{% endblock %}
+{% block tone %}poster{% endblock %}
+{% block scripts %}<script src="/static/wait.js" defer></script>{% endblock %}
+{% block main %}
+<section class="hero">
+  <div class="offer"><h1>{{ t("Votre affiche donne-t-elle envie ?") }}</h1>
+  <p class="lead">{{ t("Voyez si elle a un style moderne et ce qu'il faut changer avant de la publier.") }}</p></div>
+  <img class="loupe" src="/static/brush.webp" width="629" height="675" alt="">
+  <form class="starter" method="post" action="/affiche?lang={{ L.code }}" enctype="multipart/form-data" data-wait="wait-poster" data-busy="{{ t("Lecture en cours…") }}">
+    <fieldset class="use"><legend>{{ t("Où la verra-t-on ?") }}</legend>
+      {% for key, label in uses.items() %}<label><input type="radio" name="use" value="{{ key }}" {{ 'checked' if key == (use or 'social') }}> {{ label }}</label>{% endfor %}
+    </fieldset>
+    {% include "_drop.html" %}
+    <p class="note">{{ t("Gratuit et sans inscription. Une copie de l'image est gardée pour votre rapport.") }}{% if ai_on %} {{ t("Elle est aussi envoyée à un service d'IA (Anthropic) pour l'analyse.") }}{% endif %}</p>
+  </form>
+</section>
+<section class="looks" aria-labelledby="what">
+  <h2 id="what">{{ t("Ce que nous regardons") }}</h2>
+  <dl>{% for key, (name, question) in categories.items() if ai_on or key in ("modern", "message", "read", "image") %}<div><dt>{{ name|tidy }}</dt><dd>{{ question|tidy }}</dd></div>{% endfor %}</dl>
+</section>
+{% with kind = "poster", watching = waiting.poster, advice = waiting.advice %}{% include "_wait.html" %}{% endwith %}
+{% endblock %}

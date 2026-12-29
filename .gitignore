@@ -1,0 +1,6 @@
+.venv/
+.env
+data/
+ml/data/
+__pycache__/
+.pytest_cache/

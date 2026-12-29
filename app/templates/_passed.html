@@ -1,0 +1,1 @@
+{% if passed %}<details class="good"><summary>{{ n(passed|length, "{n} point déjà en ordre", "{n} points déjà en ordre") }}</summary><ul>{% for p in passed %}<li>{{ p.title|tidy }}</li>{% endfor %}</ul></details>{% endif %}

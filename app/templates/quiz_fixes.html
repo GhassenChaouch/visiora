@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Préparer l'échange | Visiora{% endblock %}
+{% block nav %}<a href="/atelier">Retour à l'atelier</a>{% endblock %}
+{% block foot %}{% endblock %}
+{% block langs %}{% endblock %}
+{% block main %}
+<section class="desk"><h1>{{ r.name }} : {{ r.total }}/10</h1>
+<p>{% if r.activity %}{{ r.activity }}. {% endif %}<a href="/rapport/{{ audit_id }}">Voir le rapport client</a></p>
+{% if problems %}
+<article class="fix"><h2>Premier message</h2><div class="codehead"><h3>À relire puis copier</h3><button type="button" data-copy="message">Copier</button></div>
+<pre id="message" tabindex="0">Bonjour, c'est Visiora. Merci d'avoir fait le test pour {{ r.name }} : votre score est de {{ r.total }}/10.
+Le premier point à regarder : {{ problems[0].title }}.
+{{ problems[0].step }}
+Voulez-vous que l'on en parle ensemble ?</pre></article>
+<article class="fix"><h2>Services à proposer</h2>
+{% for name, items in offers %}<h3>{{ name }}</h3><ul>{% for p in items %}<li>{{ p.title }}</li>{% endfor %}</ul>{% endfor %}</article>
+{% endif %}
+<article class="fix"><h2>Ses réponses</h2><p>Vérifiez-les en ligne avant de le contacter.</p>
+<div class="scroll"><table><tbody>{% for ask, said in answers %}<tr><td>{{ ask }}</td><td><b>{{ said }}</b></td></tr>{% endfor %}</tbody></table></div></article>
+</section>
+{% endblock %}

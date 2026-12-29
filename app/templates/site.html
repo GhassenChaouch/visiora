@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Test gratuit de votre site web en Tunisie") }} | Visiora{% endblock %}
+{% block description %}{{ t("Votre site est-il visible sur Google et dans les réponses des IA comme ChatGPT ? Une note sur 10 et les problèmes à corriger en premier.") }}{% endblock %}
+{% block tone %}site{% endblock %}
+{% block scripts %}<script src="/static/wait.js" defer></script>{% endblock %}
+{% block main %}
+<section class="hero">
+  <div class="offer"><h1>{{ t("Votre site attire-t-il des clients ?") }}</h1>
+  <p class="lead">{{ t("Voyez ce que vos visiteurs, Google et ChatGPT voient vraiment.") }}</p></div>
+  <img class="loupe" src="/static/cursor.webp" width="550" height="720" alt="">
+  <form class="starter window" method="post" action="/analyse?lang={{ L.code }}" data-wait="wait-site" data-busy="{{ t("Analyse en cours, jusqu'à une minute…") }}">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <label for="url">{{ t("Adresse de votre site") }}</label>
+    <div class="address"><input id="url" name="url" dir="ltr" value="{{ url or '' }}" placeholder="{{ t("monsite.tn") }}" inputmode="url" autocapitalize="none" autocomplete="url" spellcheck="false" required {% if error %}aria-invalid="true" aria-describedby="err"{% endif %}>
+    <button>{{ t("Tester mon site") }}</button></div>
+    {% if error %}<p class="error" id="err" role="alert">{{ error }}</p>{% endif %}
+    <details class="rivals" {% if competitors and competitors|join %}open{% endif %}>
+      <summary>{{ t("Comparer avec vos concurrents (facultatif)") }}</summary>
+      {% for i in range(3) %}<input name="competitor" dir="ltr" aria-label="{{ t("Site du concurrent {n}", n=i + 1) }}" placeholder="{{ t("concurrent{n}.tn", n=i + 1) }}" value="{{ competitors[i] if competitors and competitors|length > i else '' }}" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false">{% endfor %}
+    </details>
+    <p class="note">{{ t("Gratuit et sans inscription. Nous regardons jusqu'à 20 pages, en une minute environ.") }}</p>
+  </form>
+</section>
+<section class="looks" aria-labelledby="what">
+  <h2 id="what">{{ t("Ce que nous vérifions") }}</h2>
+  <dl>{% for name, question in categories.values() %}<div><dt>{{ name|tidy }}</dt><dd>{{ question|tidy }}</dd></div>{% endfor %}</dl>
+</section>
+<p class="next">{{ t("Pas encore de site ?") }} <a href="/visibilite">{{ t("Vérifiez en 2 minutes si vos clients vous trouvent") }}</a></p>
+{% with kind = "site", watching = waiting.site, advice = waiting.advice %}{% include "_wait.html" %}{% endwith %}
+{% endblock %}

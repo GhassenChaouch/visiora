@@ -1,0 +1,8 @@
+<div class="drop" data-drop>
+  <canvas hidden></canvas>
+  <label for="image">{{ t("Choisir mon affiche") }}</label>
+  <p class="picked" aria-live="polite">{{ t("JPG, PNG ou WebP, 10 Mo au maximum") }}</p>
+  <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required {% if error %}aria-invalid="true" aria-describedby="err"{% endif %}>
+</div>
+{% if error %}<p class="error" id="err" role="alert">{{ error }}</p>{% endif %}
+<button>{{ t("Tester mon affiche") }}</button>

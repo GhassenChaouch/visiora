@@ -1,0 +1,15 @@
+{% if not unlocked %}
+<section class="unlock">
+  <div><h2>{% if hidden %}{{ n(hidden, "Encore {n} problème à découvrir", "Encore {n} problèmes à découvrir") }}{% else %}{{ {"affiche": t("Parlons de votre affiche"), "site": t("Parlons de votre site"), "visibilité": t("Parlons de votre visibilité")}[subject] }}{% endif %}</h2>
+  <p>{{ t("Laissez un contact pour ouvrir le rapport complet. Nous vous proposerons aussi notre aide pour les corrections.") }}</p></div>
+  <form method="post" action="/rapport/{{ audit_id }}?lang={{ L.code }}#contact" id="contact">
+    <label for="wa">WhatsApp</label><input id="wa" name="whatsapp" type="tel" dir="ltr" autocomplete="tel" placeholder="20 123 456" value="{{ form.whatsapp or '' }}">
+    <label for="em">{{ t("ou e-mail") }}</label><input id="em" name="email" type="email" dir="ltr" autocomplete="email" placeholder="{{ t("vous@exemple.tn") }}" value="{{ form.email or '' }}">
+    <label class="check"><input type="checkbox" name="consent" value="1" required> {{ t("J'accepte que Visiora me contacte au sujet de ce rapport.") }}</label>
+    {% if error and not wants %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <button>{{ t("Voir le rapport complet") }}</button>
+  </form>
+</section>
+{% else %}
+<p class="thanks">{{ t("Merci. Nous vous contacterons bientôt au sujet de ce rapport.") }}</p>
+{% endif %}

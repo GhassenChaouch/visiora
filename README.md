@@ -1,0 +1,60 @@
+# Visiora
+Free website audit (Google, AI search, visitor experience) that brings in design and SEO clients.
+
+.\.venv\Scripts\Activate.ps1
+python run.py
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python run.py
+```
+- Public site: http://localhost:8000
+- Private dashboard: http://localhost:8000/atelier (any username, password in `.env`)
+- Tests: `.venv\Scripts\python -m pytest`
+
+`app/crawler.py` visits up to 20 pages per site, `app/analyzer.py` holds the checks and the competitor comparison, `app/locales/fr.py` their wording, `app/fixes.py` the private fixes.
+Contacts are stored in `data/visiora.db`. `ml/README.md` is the plan for the poster model.
+
+The design check opens each home page in the installed Chrome or Edge (`app/render.py`, `app/measure.js`, scored in `app/design.py`).
+On a server without them, run `.venv\Scripts\python -m playwright install chromium`. Without any browser, the rest still works and Design shows "–".
+`app/safeproxy.py` keeps that browser away from private addresses. Screenshots are stored in `data/shots`.
+
+**Test mode:** `VISIORA_SHOW_ALL=1` in `.env` shows every problem in every report. Remove that line before going online, then restart.
+
+`app/security.py` is passive on purpose: it reads normal pages, headers, the certificate and public DNS. Do not add probing of hidden files or logins,
+because visitors can enter websites they do not own.
+
+## Visibility quiz (`/visibilite`)
+Ten questions for businesses with or without a website. `app/quiz.py` holds the scoring, `QUIZ` in `app/locales/fr.py` the wording.
+It relies on the owner's answers only. The weights are our own judgement, to adjust after showing it to real owners.
+
+## Posters (`/affiche`)
+The owner tests a poster before posting or printing it. `app/reader.py` reads the text for free on this machine, and `app/poster.py`
+looks for a missing contact or price, tiny or pale text, clutter and file defects. The limits in `poster.py` are judgement calls, to tune on real posters.
+`app/style.py` compares each poster with the examples in `ml/data` (see `ml/README.md`) and gives the "style moderne" percentage.
+The reader does not know Arabic. Lines it cannot read are never counted as missing information.
+On a Linux server, the reader may need the system package `libgl1`.
+
+`app/vision.py` adds an AI opinion on message, style and "looks AI-made" when `.env` contains:
+```
+ANTHROPIC_API_KEY=...            # from https://platform.claude.com, never commit it
+VISIORA_AI_MODEL=claude-haiku-5-5  # optional and much cheaper, default is claude-opus-5-6
+VISIORA_AI_PER_DAY=20            # optional, daily limit to control the cost
+```
+Test images: `python examples/make_posters.py`.
+
+## Design
+
+Dark mode by default, light mode with the sun/moon button (remembered in the `theme` cookie). Each kind of page has its own colour and object: home is petrol and orange with a magnifier, posters pink with a brush, websites blue with a cursor, visibility green with a map pin. The objects were drawn for Visiora. Colours are at the top of `app/static/style.css`. Font: Figtree, in `app/static/fonts` with its open licence.
+
+`app/static/wait.js` runs the waiting screen while a poster or a website is checked. Without JavaScript the forms still work.
+
+## Languages
+
+French, English and Tunisian darja (Arabic letters, right to left). The switch is remembered in the `langue` cookie, and every form carries the language of its page (`?lang=`), so the report always matches.
+
+- `app/locales/fr.py`, `en.py`, `tn.py`: checks, questions, errors. Same names and keys in the three files.
+- `app/locales/pages.py`: the sentences written in the templates, keyed by their French wording.
+
+The tests fail if a translation is missing. The private workshop and the image AI (off for now) speak French only.

@@ -1,0 +1,11 @@
+{# Shown while a poster or a website is being checked. app.js opens it, draws the stage and moves the magnifier. #}
+<dialog class="wait" id="wait-{{ kind }}" aria-labelledby="wait-{{ kind }}-title">
+  <div class="stage"><canvas width="1120" height="800" aria-hidden="true"></canvas><p>{{ t("Déplacez la loupe") }}</p></div>
+  <div class="meanwhile">
+    <h2 id="wait-{{ kind }}-title">{{ t("Nous regardons votre affiche") if kind == "poster" else t("Nous visitons votre site") }}</h2>
+    <p class="watching" data-lines='{{ watching|tojson }}'>{{ watching[0] }}</p>
+    <div class="bar"></div>
+    <div class="tip"><h3>{{ t("En attendant, un conseil") }}</h3><p data-lines='{{ advice|tojson }}' aria-live="polite">{{ advice[0] }}</p><button type="button" data-next>{{ t("Un autre conseil") }}</button></div>
+    <p class="note">{{ t("Cela peut prendre une minute.") }} <button type="button" class="plainly" data-cancel>{{ t("Annuler") }}</button></p>
+  </div>
+</dialog>

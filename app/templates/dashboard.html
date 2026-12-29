@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Atelier | Visiora{% endblock %}
+{% block nav %}<span>Atelier privé</span>{% endblock %}
+{% block foot %}{% endblock %}
+{% block langs %}{% endblock %}
+{% block main %}
+<section class="desk"><h1>Contacts</h1>
+{% if leads %}<div class="scroll"><table><thead><tr><th>Site, affiche ou commerce</th><th>Score</th><th>Contact</th><th>Reçu (UTC)</th><th>Suivi</th></tr></thead><tbody>
+{% for l in leads %}<tr><td><a href="/atelier/{{ l.audit_id }}">{{ l.host }}</a>{% if l.wants == 'designer' %}<br><b>Veut un designer</b>{% endif %}</td><td>{{ l.total }}/10</td>
+<td>{% if l.whatsapp %}<a href="https://wa.me/{{ l.whatsapp }}" rel="noreferrer">+{{ l.whatsapp }}</a>{% endif %} {% if l.email %}<a href="mailto:{{ l.email }}">{{ l.email }}</a>{% endif %}</td>
+<td>{{ l.created }}</td><td><form class="inline" method="post" action="/atelier/lead/{{ l.id }}"><select name="status" aria-label="Suivi de {{ l.host }}">{% for k, v in statuses.items() %}<option value="{{ k }}" {{ 'selected' if k == l.status }}>{{ v }}</option>{% endfor %}<option value="delete">Supprimer le contact</option></select><button>OK</button></form></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p>Aucun contact pour l'instant. Ils apparaîtront ici dès qu'un visiteur ouvrira son rapport complet.</p>{% endif %}
+<h2>Dernières analyses</h2>
+{% if audits %}<div class="scroll"><table><thead><tr><th>Site, affiche ou commerce</th><th>Score</th><th>Date (UTC)</th></tr></thead><tbody>{% for a in audits %}<tr><td><a href="/atelier/{{ a.id }}">{{ a.host }}</a></td><td>{{ a.total }}/10</td><td>{{ a.created }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p>Aucune analyse pour l'instant.</p>{% endif %}
+</section>
+{% endblock %}
