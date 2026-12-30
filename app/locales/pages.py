@@ -145,6 +145,8 @@ SENTENCES = [
     ("Encadré : texte difficile à lire.", "Framed: text that is hard to read.", "في الكادر: كتيبة صعيبة باش تتقرا."),
     ("<b>{percent} %</b> de style moderne", "<b>{percent}%</b> modern style", "<b>{percent}%</b> ستيل عصري"),
     ("Demande envoyée. Notre designer vous contactera bientôt.", "Request sent. Our designer will contact you soon.", "الطلب تبعث. الديزاينر متاعنا يتصل بيك قريب."),
+    ("Contacter le designer", "Contact the designer", "اتصل بالديزاينر"),
+    ("Ou écrivez-lui sur Facebook :", "Or write to them on Facebook:", "وإلا ابعثلو على فايسبوك:"),
     ("Engager un designer", "Hire a designer", "اخدم مع ديزاينر"),
     ("Nous n'avons pas pu lire tout le texte : notre lecteur ne connaît ni l'arabe ni certaines polices décoratives. Vérifiez vous-même que l'offre, le prix et le contact sont bien visibles.", "We couldn't read all the text: our reader doesn't know Arabic or some decorative fonts. Check for yourself that the offer, price and contact are easy to see.", "ما نجمناش نقراو الكتيبة الكل: القارئ متاعنا ما يعرفش العربي وشوية خطوط مزخرفة. ثبّت إنت اللي العرض والسوم والنومرو ظاهرين."),
     ("Par exemple : « <bdi>{sample}</bdi> »", "For example: “<bdi>{sample}</bdi>”", "مثلا: «<bdi>{sample}</bdi>»"),

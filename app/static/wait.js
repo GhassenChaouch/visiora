@@ -11,23 +11,23 @@ function website(g, W, H, wide, tall, t, address, colour) {
   const leave = calm ? 1 : Math.min(1, (9 - t % 9) * 2);
   const w = wide * .88, h = tall * .78, x = (W - w) / 2, y = (H - h) / 2.6;
   g.fillStyle = "#fff"; rounded(g, x, y, w, h, 26);
-  g.fillStyle = "#dfe6f7"; rounded(g, x, y, w, 74, [26, 26, 0, 0]);
-  ["#ff4f83", "#ffc421", "#35d08a"].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(x + 34 + i * 30, y + 37, 10, 0, TAU); g.fill(); });
+  g.fillStyle = "#d8e7f5"; rounded(g, x, y, w, 74, [26, 26, 0, 0]);
+  ["#de2209", "#f9930d", "#94ac24"].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(x + 34 + i * 30, y + 37, 10, 0, TAU); g.fill(); });
   g.fillStyle = "#fff"; rounded(g, x + 130, y + 15, w - 165, 44, 22);
-  g.fillStyle = "#1d1216"; g.font = "600 25px Figtree, sans-serif"; g.textBaseline = "middle"; g.direction = "ltr"; g.textAlign = "left";
+  g.fillStyle = "#0b1f3a"; g.font = "600 25px Figtree, sans-serif"; g.textBaseline = "middle"; g.direction = "ltr"; g.textAlign = "left";
   g.fillText(address.slice(0, 40), x + 154, y + 38, w - 215);
   const block = (at, bx, by, bw, bh, c, r = 16) => {
     const p = pop(at) * leave; if (!p) return;
     g.globalAlpha = p; g.fillStyle = c; rounded(g, x + bx, y + by + (1 - p) * 46, bw, bh, r); g.globalAlpha = 1;
   };
   const half = w * .46;
-  block(.2, 40, 108, half - 40, 44, "#1d1216", 12); block(.5, 40, 166, half - 120, 44, "#1d1216", 12);
+  block(.2, 40, 108, half - 40, 44, "#0b1f3a", 12); block(.5, 40, 166, half - 120, 44, "#0b1f3a", 12);
   block(.9, 40, 236, half - 60, 16, "#aab4cc", 8); block(1.05, 40, 264, half - 90, 16, "#aab4cc", 8);
   block(1.5, 40, 306, 190, 58, colour, 29);
-  block(1.9, half + 30, 108, w - half - 70, 256, "#ffc421", 22);
+  block(1.9, half + 30, 108, w - half - 70, 256, "#0362b2", 22);
   const p = pop(2.3) * leave;
-  if (p) { g.globalAlpha = p; g.fillStyle = "#ff7a2b"; g.beginPath(); g.arc(x + half + w * .15, y + 236, 70 * p, 0, TAU); g.fill(); g.fillStyle = "#ff4f83"; rounded(g, x + half + w * .24, y + 215, w * .15 * p, 100, 18); g.globalAlpha = 1; }
-  [0, 1, 2].forEach((i) => block(2.9 + i * .35, 40 + i * (w - 60) / 3, 402, (w - 60) / 3 - 20, h - 440, ["#c2d6ff", "#ffc4d5", "#dcf58f"][i], 20));
+  if (p) { g.globalAlpha = p; g.fillStyle = "#f9930d"; g.beginPath(); g.arc(x + half + w * .15, y + 236, 70 * p, 0, TAU); g.fill(); g.fillStyle = "#de2209"; rounded(g, x + half + w * .24, y + 215, w * .15 * p, 100, 18); g.globalAlpha = 1; }
+  [0, 1, 2].forEach((i) => block(2.9 + i * .35, 40 + i * (w - 60) / 3, 402, (w - 60) / 3 - 20, h - 440, ["#c5e0f8", "#ffd0c7", "#dfe9a8"][i], 20));
 }
 
 function start(dialog, form) {

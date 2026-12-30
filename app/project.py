@@ -8,6 +8,7 @@ from . import style
 
 GITHUB = "https://github.com/GhassenChaouch/visiora"
 LINKEDIN = "https://www.linkedin.com/in/ghassen-chaouch-537b98198/"
+DESIGNER = "https://www.facebook.com/zina.creative.agency"  # Zina Creative Agency, the partner who designs
 EMAILS = ("ghassen.chaouch.26@gmail.com", "chaouch.ghassen@esprit.tn")
 SHARES = ("calm", "busy", "text_area")  # shown as percentages
 
@@ -57,6 +58,9 @@ WORDS = {
         "tested": "{right} of {all} unseen posters judged correctly", "human": "Modern posters: {right} of {all} right", "ai": "Crowded posters: {right} of {all} right",
         "plot": "Style score given to each poster by a model that had not seen it",
         "dots": "Each dot is a poster, placed at its style score. Hollow dots are mistakes: they fell on the wrong side of 50%.",
+        "idea": "The idea",
+        "idea_text": ("Many posters look AI-generated and unprofessional. They put people off, and the business can lose customers.",
+                      "Visiora shows what makes a poster look that way and what to fix. When it needs a professional, Zina Creative Agency can design a new one."),
         "journey": "What happens to a poster",
         "steps": (("Clean the image", "Check the file, turn it the right way up and make a light copy.", "Pillow"),
                   ("Read the text", "Three deep learning networks find each line, check its direction and read it.", "RapidOCR"),
@@ -92,6 +96,9 @@ WORDS = {
         "tested": "{right} affiches sur {all} bien jugées sans avoir été vues", "human": "Affiches modernes : {right} sur {all}", "ai": "Affiches chargées : {right} sur {all}",
         "plot": "Note de style donnée à chaque affiche par un modèle qui ne l'avait pas vue",
         "dots": "Chaque point est une affiche, placée à sa note de style. Les points vides sont des erreurs : ils tombent du mauvais côté des 50 %.",
+        "idea": "L'idée",
+        "idea_text": ("Beaucoup d'affiches semblent faites par une IA et manquent de professionnalisme. Elles n'inspirent pas confiance, et le commerce peut perdre des clients.",
+                      "Visiora montre ce qui donne cette impression et ce qu'il faut corriger. S'il faut un professionnel, Zina Creative Agency peut créer une nouvelle affiche."),
         "journey": "Le parcours d'une affiche",
         "steps": (("Préparer l'image", "Vérifier le fichier, le remettre à l'endroit et en faire une copie légère.", "Pillow"),
                   ("Lire le texte", "Trois réseaux de deep learning trouvent chaque ligne, vérifient son sens et la lisent.", "RapidOCR"),

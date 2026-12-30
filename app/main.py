@@ -20,6 +20,7 @@ from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from jinja2 import pass_context
+from markupsafe import Markup, escape
 
 from . import analyzer, fixes, poster, project, quiz, vision
 from .fetcher import FetchError
@@ -61,7 +62,18 @@ def tidy_filter(context, text: str) -> str:
     return context["L"].tidy(text)
 
 
+def hue(text) -> Markup:
+    """Colour the end of a title: the last word, or the last two when it is very short."""
+    start, _, word = re.sub(r" (?=[?!:]$)", "\u00a0", str(escape(text))).rpartition(" ")
+    if len(re.sub(r"\W", "", word)) < 4 and " " in start:
+        start, _, before = start.rpartition(" ")
+        word = f"{before} {word}"
+    return Markup(f'{start} <span class="hue">{word}</span>')
+
+
 templates.env.filters["tidy"] = tidy_filter
+templates.env.filters["hue"] = hue
+templates.env.globals["designer"] = project.DESIGNER
 basic = HTTPBasic()
 running = BoundedSemaphore(int(os.environ.get("VISIORA_PARALLEL_AUDITS", "3")))
 recent, recent_lock = defaultdict(deque), Lock()

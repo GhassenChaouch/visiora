@@ -798,6 +798,13 @@ def test_every_form_carries_its_language():
             assert "?lang={{ L.code }}" in form or 'name="lang" value="{{ L.code }}"' in form or 'action="/atelier' in form or 'method="dialog"' in form, path.name
 
 
+def test_titles_end_in_colour():
+    from app.main import hue
+    assert hue("Que regardons ?") == 'Que <span class="hue">regardons\u00a0?</span>'
+    assert hue("What we look at") == 'What we <span class="hue">look at</span>'
+    assert "<b>" not in hue("a <b>word</b>")
+
+
 def test_project_page_tells_the_truth(client):
     """Its numbers match the saved model, in both languages, and darja comes back on the other pages."""
     from app import project, style
@@ -808,7 +815,9 @@ def test_project_page_tells_the_truth(client):
         page = client.get(f"/projet?lang={code}").text
         assert f'<html lang="{code}"' in page and title in page and project.GITHUB in page and "{" not in page.split("<main")[1]
         assert page.count("<circle") - 1 == 2 * m["all"]  # two sizes of the graph, and the sun of the header
+    assert project.DESIGNER in page and project.DESIGNER in client.get("/").text
     client.get("/?lang=tn")
+    assert all('class="stack" href="/projet"' in client.get(p).text for p in ("/", "/affiche", "/site", "/visibilite"))
     assert '<html lang="fr"' in client.get("/projet").text and '<html lang="ar-TN"' in client.get("/").text
 
     def shape(x):
