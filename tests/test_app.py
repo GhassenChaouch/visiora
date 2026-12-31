@@ -350,6 +350,28 @@ def test_show_all_only_in_test_mode(client, monkeypatch):
     assert everything.count("<article") > 3 and "Mode test" in everything and "À COMPLÉTER" not in everything
 
 
+def test_demo_shows_full_report_and_stores_no_contact(client, monkeypatch):
+    monkeypatch.setattr(main, "DEMO", True)
+    path = client.post("/analyse", data={"url": "a.tn"}).url.path
+    page = client.get(path).text
+    assert page.count("<article") > 3 and "Démo" in page and "Mode test" not in page and 'name="whatsapp"' not in page
+    assert client.post(path, data={"whatsapp": "20123456", "consent": "1"}).status_code == 200
+    assert "20123456" not in client.get("/atelier", auth=("x", "test-only")).text
+    assert "Démo" in client.get("/").text and "Demo" in client.get("/?lang=en").text
+
+
+def test_hourly_limit_behind_a_proxy(client, monkeypatch):
+    def check(forwarded):
+        return client.post("/analyse", data={"url": "a.tn"}, headers={"X-Forwarded-For": forwarded}, follow_redirects=False).status_code
+    monkeypatch.setattr(main, "AUDITS_PER_HOUR", 1)
+    monkeypatch.setattr(main, "BEHIND_PROXY", True)
+    assert check("1.1.1.1") == 303 and check("2.2.2.2") == 303  # two visitors do not block each other
+    assert check("9.9.9.9, 1.1.1.1") == 429  # a made-up first address does not reset the limit
+    main.recent.clear()
+    monkeypatch.setattr(main, "BEHIND_PROXY", False)
+    assert check("1.1.1.1") == 303 and check("2.2.2.2") == 429  # the header is ignored on a normal server
+
+
 def test_only_real_site_software_counts_as_exposed():
     from app.security import security_checks
     def names(generator):

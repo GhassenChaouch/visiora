@@ -1,1 +1,1 @@
-{% if test_mode %}<p class="test">{{ t("Mode test : tous les problèmes sont affichés. Vos visiteurs n'en verront que 3 avant de laisser un contact.") }}</p>{% endif %}
+{% if demo() %}<p class="test">{{ t("Démo : le rapport complet s'affiche tout de suite, sans contact à laisser. Il peut être effacé à tout moment.") }}</p>{% elif test_mode %}<p class="test">{{ t("Mode test : tous les problèmes sont affichés. Vos visiteurs n'en verront que 3 avant de laisser un contact.") }}</p>{% endif %}

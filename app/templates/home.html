@@ -37,7 +37,7 @@
 <section class="hand" aria-labelledby="hand">
   <h2 id="hand">{{ t("Pas le temps de tout corriger ?")|hue }}</h2>
   <div><p>{{ t("Nous pouvons le faire pour vous : une nouvelle affiche, un site, votre place sur Google ou un plan marketing.") }}</p>
-  <p>{{ t("Faites d'abord le test, puis laissez votre WhatsApp ou votre e-mail dans le rapport. Cela ne vous engage à rien.") }}</p>
+  <p>{% if demo() %}{{ t("Démo : le rapport complet s'affiche tout de suite, sans contact à laisser. Il peut être effacé à tout moment.") }}{% else %}{{ t("Faites d'abord le test, puis laissez votre WhatsApp ou votre e-mail dans le rapport. Cela ne vous engage à rien.") }}{% endif %}</p>
   <div class="go"><a class="button" href="#tests">{{ t("Commencer un test") }}</a><a class="button quiet" href="{{ designer }}" target="_blank" rel="noopener">{{ t("Contacter le designer") }}</a></div></div>
 </section>
 
@@ -46,7 +46,7 @@
   <div>
     <details><summary>{{ t("Pourquoi est-ce gratuit ?") }}</summary><p>{{ t("Nous vendons des affiches, des sites et des plans marketing. Le test vous aide à savoir si vous en avez besoin. Rien ne vous oblige à acheter.") }}</p></details>
     <details><summary>{{ t("Que devient mon image ?") }}</summary><p>{{ t("Une copie est gardée pour afficher votre rapport.") }}{% if ai_on %} {{ t("Elle est aussi envoyée à un service d'IA (Anthropic) pour l'analyse.") }}{% endif %} {{ t("Toute personne qui a le lien du rapport peut le voir.") }}</p></details>
-    <details><summary>{{ t("Faut-il laisser un numéro ?") }}</summary><p>{{ t("Non, pas pour voir votre note et les premiers problèmes. Nous demandons un contact pour ouvrir le rapport complet.") }}</p></details>
+    {% if not demo() %}<details><summary>{{ t("Faut-il laisser un numéro ?") }}</summary><p>{{ t("Non, pas pour voir votre note et les premiers problèmes. Nous demandons un contact pour ouvrir le rapport complet.") }}</p></details>{% endif %}
     <details><summary>{{ t("Visiora lit-il les affiches en arabe ?") }}</summary><p>{{ t("Pas encore. Il lit le français et l'anglais. S'il ne peut pas lire un texte, votre rapport vous le dit.") }}</p></details>
     <details><summary>{{ t("La note dit-elle si mon affiche est belle ?") }}</summary><p>{{ t("Pas tout à fait. Visiora compare le texte, l'espace, les détails et les couleurs avec des affiches modernes. Une affiche simple peut avoir une bonne note sans être belle.") }}</p></details>
   </div>

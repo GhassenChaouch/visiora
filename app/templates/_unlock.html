@@ -1,4 +1,5 @@
-{% if not unlocked %}
+{% if demo() %}
+{% elif not unlocked %}
 <section class="unlock">
   <div><h2>{% if hidden %}{{ n(hidden, "Encore {n} problème à découvrir", "Encore {n} problèmes à découvrir") }}{% else %}{{ {"affiche": t("Parlons de votre affiche"), "site": t("Parlons de votre site"), "visibilité": t("Parlons de votre visibilité")}[subject] }}{% endif %}</h2>
   <p>{{ t("Laissez un contact pour ouvrir le rapport complet. Nous vous proposerons aussi notre aide pour les corrections.") }}</p></div>

@@ -42,6 +42,20 @@ On a server without them, run `.venv\Scripts\python -m playwright install chromi
 `app/security.py` is passive on purpose: it reads normal pages, headers, the certificate and public DNS. Do not add probing of hidden files or logins,
 because visitors can enter websites they do not own.
 
+## Put it online
+
+`Dockerfile` packages the site with its own browser and poster reader. Each push to `main` tests and publishes it (`.github/workflows/package.yml`).
+On Azure Container Apps: image `ghcr.io/ghassenchaouch/visiora:latest`, port 8000, 1 CPU, 2 GB of memory, 0 to 1 copies, and these settings:
+
+| Setting | Value | Why |
+|---|---|---|
+| `VISIORA_DEMO` | `1` | Full reports straight away, no contact asked for or stored |
+| `VISIORA_BEHIND_PROXY` | `1` | Counts the hourly limit per visitor. Only where the host adds the visitor's address at the end of `X-Forwarded-For`, as Azure does |
+| `VISIORA_PARALLEL_AUDITS` | `1` | One test at a time, to stay within the memory |
+| `VISIORA_PASSWORD` | a secret | Opens `/atelier`. Without it, the dashboard stays locked |
+
+Reports are erased when the copy stops, so this setup is for a demo, not for real customers.
+
 ## Visibility quiz (`/visibilite`)
 Ten questions for businesses with or without a website. `app/quiz.py` holds the scoring, `QUIZ` in `app/locales/fr.py` the wording.
 It relies on the owner's answers only. The weights are our own judgement, to adjust after showing it to real owners.

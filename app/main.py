@@ -32,6 +32,10 @@ AUDITS_PER_HOUR = int(os.environ.get("VISIORA_AUDITS_PER_HOUR", "10"))
 FREE_PROBLEMS = 3
 # For building and testing only: every report shows all its problems. Never set this online.
 SHOW_ALL = os.environ.get("VISIORA_SHOW_ALL") == "1"
+# Public portfolio demo: full reports straight away, and no contact is asked for or stored.
+DEMO = os.environ.get("VISIORA_DEMO") == "1"
+# Set to 1 only behind a host that adds the visitor's address at the end of X-Forwarded-For (Azure Container Apps does).
+BEHIND_PROXY = os.environ.get("VISIORA_BEHIND_PROXY") == "1"
 AI_PER_DAY = int(os.environ.get("VISIORA_AI_PER_DAY", "20"))
 STATUSES = {"new": "Nouveau", "contacted": "Contacté", "won": "Client", "lost": "Perdu"}
 
@@ -74,6 +78,7 @@ def hue(text) -> Markup:
 templates.env.filters["tidy"] = tidy_filter
 templates.env.filters["hue"] = hue
 templates.env.globals["designer"] = project.DESIGNER
+templates.env.globals["demo"] = lambda: DEMO
 basic = HTTPBasic()
 running = BoundedSemaphore(int(os.environ.get("VISIORA_PARALLEL_AUDITS", "3")))
 recent, recent_lock = defaultdict(deque), Lock()
@@ -140,6 +145,17 @@ def owner(credentials: HTTPBasicCredentials = Depends(basic)):
     password = os.environ.get("VISIORA_PASSWORD", "")
     if not password or not secrets.compare_digest(credentials.password.encode(), password.encode()):
         raise HTTPException(401, headers={"WWW-Authenticate": "Basic"})
+
+
+def visitor(request: Request) -> str:
+    """Address used for the hourly limit. Only the last forwarded one is written by the host, the others can be faked."""
+    if BEHIND_PROXY and (last := ",".join(request.headers.getlist("x-forwarded-for")).rpartition(",")[2].strip()):
+        return last
+    return request.client.host if request.client else "?"
+
+
+def show_all() -> bool:
+    return SHOW_ALL or DEMO
 
 
 def allow_audit(ip: str) -> bool:
@@ -216,7 +232,7 @@ def run_audit(request: Request, url: str = Form("", max_length=2000), competitor
     if not running.acquire(blocking=False):
         return fail("overloaded", 503)
     try:
-        if not allow_audit(request.client.host if request.client else "?"):
+        if not allow_audit(visitor(request)):
             return fail("busy", 429)
         result = analyzer.audit_with_competitors(url, rivals)
     except FetchError as exc:
@@ -268,7 +284,7 @@ def run_poster(request: Request, image: UploadFile = File(None), use: Literal["s
     if not running.acquire(blocking=False):
         return fail("overloaded", 503)
     try:
-        if not allow_audit(request.client.host if request.client else "?"):
+        if not allow_audit(visitor(request)):
             return fail("busy", 429)
         data = image.file.read(poster.MAX_BYTES + 1) if image else b""
         result, picture = poster.analyze(data, ai_opinion, use)
@@ -312,7 +328,7 @@ def run_quiz(request: Request, answers: dict = Depends(quiz_form)):
     result = quiz.grade(answers)
     if not result or not name:
         return quiz_page(request, answers, request.state.L.ERRORS["quiz_missing"], 422)
-    if not allow_audit(request.client.host if request.client else "?"):
+    if not allow_audit(visitor(request)):
         return quiz_page(request, answers, request.state.L.ERRORS["busy"], 429)
     audit_id = secrets.token_urlsafe(16)
     result |= {"host": f"Visibilité : {name}", "name": name, "activity": activity}
@@ -324,9 +340,9 @@ def run_quiz(request: Request, answers: dict = Depends(quiz_form)):
 
 def render_quiz(request, audit_id, result, unlocked, error, form, status):
     L = request.state.L
-    found, everything = [L.describe_quiz(c) for c in analyzer.problems(result)], unlocked or SHOW_ALL
+    found, everything = [L.describe_quiz(c) for c in analyzer.problems(result)], unlocked or show_all()
     return templates.TemplateResponse(request, "quiz_report.html", {
-        "audit_id": audit_id, "r": result, "categories": L.QUIZ_CATEGORIES, "test_mode": SHOW_ALL,
+        "audit_id": audit_id, "r": result, "categories": L.QUIZ_CATEGORIES, "test_mode": show_all(),
         "verdict": L.quiz_verdict(result["total"]),
         "problems": found if everything else found[:FREE_PROBLEMS], "hidden": 0 if everything else max(0, len(found) - FREE_PROBLEMS),
         "passed": [L.describe_quiz(c) for c in result["checks"] if c["status"] == "pass"],
@@ -344,9 +360,9 @@ def poster_problems(result: dict, L=fr) -> list:
 
 def render_poster(request, audit_id, result, unlocked, error, form, status, wants, hired):
     L = request.state.L
-    found, everything = poster_problems(result, L), unlocked or SHOW_ALL
+    found, everything = poster_problems(result, L), unlocked or show_all()
     return templates.TemplateResponse(request, "poster_report.html", {
-        "audit_id": audit_id, "r": result, "categories": L.POSTER_CATEGORIES, "test_mode": SHOW_ALL,
+        "audit_id": audit_id, "r": result, "categories": L.POSTER_CATEGORIES, "test_mode": show_all(),
         "verdict": L.poster_verdict(result), "looks": L.AI_LOOK,
         "wants": wants, "hired": hired,
         "problems": found if everything else found[:FREE_PROBLEMS], "hidden": 0 if everything else max(0, len(found) - FREE_PROBLEMS),
@@ -373,8 +389,8 @@ def render_report(request, audit_id, error="", form=None, status=200, wants=""):
     passed = [L.describe(c) for c in result["checks"] if c["status"] == "pass"]
     return templates.TemplateResponse(request, "report.html", {
         "audit_id": audit_id, "r": result, "verdict": L.verdict(result["total"]), "categories": L.CATEGORIES,
-        "test_mode": SHOW_ALL,
-        "problems": found if unlocked or SHOW_ALL else found[:FREE_PROBLEMS], "hidden": 0 if unlocked or SHOW_ALL else max(0, len(found) - FREE_PROBLEMS),
+        "test_mode": show_all(),
+        "problems": found if unlocked or show_all() else found[:FREE_PROBLEMS], "hidden": 0 if unlocked or show_all() else max(0, len(found) - FREE_PROBLEMS),
         "contacts": [(label, result["contacts"][kind]) for kind, label in L.CONTACTS.items()] if "contacts" in result else [],
         "gaps": compared(result, L), "failures": L.ERRORS,
         "passed": passed, "unlocked": unlocked, "error": error, "form": form or {},
@@ -400,6 +416,8 @@ def screenshot(audit_id: str, name: Literal["mobile", "desktop", "poster"]):
 def unlock(request: Request, audit_id: str, whatsapp: str = Form("", max_length=40),
            email: str = Form("", max_length=200), consent: str = Form(""),
            wants: Literal["", "designer"] = Form("")):
+    if DEMO:
+        return RedirectResponse(f"/rapport/{audit_id}?lang={request.state.L.code}", 303)
     phone, mail = clean_whatsapp(whatsapp), email.strip()
     valid_mail = bool(re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]{2,}", mail))
     form = {"whatsapp": whatsapp, "email": email}

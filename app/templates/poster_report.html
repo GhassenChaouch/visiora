@@ -40,14 +40,14 @@
 <dialog id="hire" aria-labelledby="hire-title" {% if error and wants %}data-show{% endif %}>
   <form method="post" action="/rapport/{{ audit_id }}?lang={{ L.code }}">
     <h2 id="hire-title">{{ t("Engager un designer") }}</h2>
-    <p>{{ t("Laissez un contact. Nous regardons votre affiche et vous écrivons pour en parler, sans engagement.") }}</p>
+    {% if not demo() %}<p>{{ t("Laissez un contact. Nous regardons votre affiche et vous écrivons pour en parler, sans engagement.") }}</p>
     <input type="hidden" name="wants" value="designer">
     <label for="hwa">WhatsApp</label><input id="hwa" name="whatsapp" type="tel" dir="ltr" autocomplete="tel" placeholder="20 123 456" value="{{ form.whatsapp or '' }}">
     <label for="hem">{{ t("ou e-mail") }}</label><input id="hem" name="email" type="email" dir="ltr" autocomplete="email" placeholder="{{ t("vous@exemple.tn") }}" value="{{ form.email or '' }}">
     <label class="check"><input type="checkbox" name="consent" value="1" required> {{ t("J'accepte que Visiora me contacte au sujet de cette affiche.") }}</label>
     {% if error and wants %}<p class="error" role="alert">{{ error }}</p>{% endif %}
-    <div class="choices"><button>{{ t("Envoyer ma demande") }}</button><button type="button" class="quiet" data-close>{{ t("Fermer") }}</button></div>
-    <p>{{ t("Ou écrivez-lui sur Facebook :") }} <a href="{{ designer }}" target="_blank" rel="noopener">Zina Creative Agency</a></p>
+    <div class="choices"><button>{{ t("Envoyer ma demande") }}</button>{% else %}<div class="choices">{% endif %}<button type="button" class="quiet" data-close>{{ t("Fermer") }}</button></div>
+    <p>{% if demo() %}{{ t("Écrivez-lui sur Facebook :") }}{% else %}{{ t("Ou écrivez-lui sur Facebook :") }}{% endif %} <a href="{{ designer }}" target="_blank" rel="noopener">Zina Creative Agency</a></p>
   </form>
 </dialog>
 {% endif %}

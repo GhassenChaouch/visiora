@@ -106,6 +106,8 @@ SENTENCES = [
     ("Gratuit et sans inscription. Vos réponses sont gardées pour afficher votre rapport.", "Free, no sign-up. We keep your answers to show your report.", "بلاش ومن غير تسجيل. نخلّيو الإجابات باش نورّيوك التقرير."),
     ("Voir ma note", "See my score", "شوف النوتة متاعي"),
     # Reports
+    ("Démo : le rapport complet s'affiche tout de suite, sans contact à laisser. Il peut être effacé à tout moment.", "Demo: the full report opens straight away, with no contact to leave. It may be erased at any time.", "نسخة تجريبية: التقرير الكامل يظهر طول، من غير ما تخلّي نومرو. ينجم يتفسخ في أي وقت."),
+    ("Écrivez-lui sur Facebook :", "Write to them on Facebook:", "ابعثولو على فايسبوك:"),
     ("Mode test : tous les problèmes sont affichés. Vos visiteurs n'en verront que 3 avant de laisser un contact.", "Test mode: every problem is shown. Your visitors will only see 3 before leaving a contact.", "وضع التجربة: المشاكل الكل ظاهرين. الزوار باش يشوفو كان 3 قبل ما يخلّيو نومرو."),
     ("Notes détaillées", "Detailed scores", "النوتات بالتفصيل"),
     ("Non mesuré dans ce rapport.", "Not measured in this report.", "ما تقاسش في التقرير هذا."),

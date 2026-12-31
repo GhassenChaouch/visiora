@@ -1,0 +1,6 @@
+# Only what the site needs. Never the password file, the reports or the poster collection.
+*
+!app
+!requirements.txt
+!constraints.txt
+**/__pycache__
