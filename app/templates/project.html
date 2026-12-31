@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {# The words are in app/project.py: this page speaks French and English only. #}
-{% block title %}{{ w.title }} | Visiora{% endblock %}
+{% block title %}{{ w.title }} | Visioora{% endblock %}
 {% block description %}{{ w.about }}{% endblock %}
 {% block tone %}how{% endblock %}
 {% block langs %}<nav class="langs" data-page-only aria-label="{{ t("Langue") }}">{% for code, name, html, short in languages if code != "tn" %}<a href="{{ here }}?lang={{ code }}" hreflang="{{ html }}" lang="{{ html }}" aria-label="{{ name }}"{% if code == L.code %} aria-current="true"{% endif %}>{{ short }}</a>{% endfor %}</nav>{% endblock %}

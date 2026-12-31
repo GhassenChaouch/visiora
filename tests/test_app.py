@@ -54,7 +54,7 @@ def seen(screen, html=""):
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     monkeypatch.setattr(main, "DB", tmp_path / "t.db")
-    monkeypatch.setenv("VISIORA_PASSWORD", "test-only")
+    monkeypatch.setenv("VISIOORA_PASSWORD", "test-only")
     monkeypatch.setattr(analyzer, "audit", lambda url: run(BAD))
     main.recent.clear()
     return TestClient(main.app)
@@ -127,7 +127,7 @@ def test_report_gate_and_dashboard(client):
 
 
 def test_dashboard_closed_without_password(client, monkeypatch):
-    monkeypatch.delenv("VISIORA_PASSWORD")
+    monkeypatch.delenv("VISIOORA_PASSWORD")
     assert client.get("/atelier", auth=("x", "")).status_code == 401
 
 
@@ -481,7 +481,7 @@ def test_ai_request_and_answer(monkeypatch):
                                               "content": [{"type": "text", "text": text}], "usage": {"input_tokens": 1, "output_tokens": 1}})
         return anthropic.Anthropic(api_key="test", http_client=anthropic.DefaultHttpxClient(transport=httpx2.MockTransport(handler)))
 
-    monkeypatch.delenv("VISIORA_AI_MODEL", raising=False)
+    monkeypatch.delenv("VISIOORA_AI_MODEL", raising=False)
     found = vision.opinion(b"jpeg", reply("end_turn", json.dumps(OPINION)))
     assert found["message_score"] == 10 and found["ai_look"] == "high"  # 14 is brought back to 10
     body = sent["body"]
@@ -490,7 +490,7 @@ def test_ai_request_and_answer(monkeypatch):
     assert body["messages"][0]["content"][0]["source"]["media_type"] == "image/jpeg"
     assert vision.opinion(b"jpeg", reply("refusal", "")) is None
     assert vision.opinion(b"jpeg", reply("max_tokens", '{"message_score": 1')) is None
-    monkeypatch.setenv("VISIORA_AI_MODEL", "claude-haiku-5-5")
+    monkeypatch.setenv("VISIOORA_AI_MODEL", "claude-haiku-5-5")
     vision.opinion(b"jpeg", reply("end_turn", json.dumps(OPINION)))
     assert sent["body"]["model"] == "claude-haiku-5-5" and "fallbacks" not in sent["body"]
 
@@ -720,7 +720,7 @@ def test_new_pages(client, monkeypatch):
         assert client.get(f"/static/{name}").status_code == 200
 
 
-def test_visiora_works_without_the_ai_package(monkeypatch):
+def test_visioora_works_without_the_ai_package(monkeypatch):
     import sys
     from app import vision
     monkeypatch.setitem(sys.modules, "anthropic", None)  # what a missing or blocked package looks like
@@ -833,7 +833,7 @@ def test_project_page_tells_the_truth(client):
     trained, m = style.load()["trained_on"], project.numbers()
     assert (m["right"], m["human"], m["ai"]) == (trained["right_side_unseen"], trained["human"], trained["ai"])
     assert all(len(p["dots"]) == p["all"] and all(0 <= d["y"] <= p["height"] for d in p["dots"]) for plot in m["plots"] for p in plot.values())
-    for code, title in (("fr", "Comment fonctionne Visiora"), ("en", "How Visiora works")):
+    for code, title in (("fr", "Comment fonctionne Visioora"), ("en", "How Visioora works")):
         page = client.get(f"/projet?lang={code}").text
         assert f'<html lang="{code}"' in page and title in page and project.GITHUB in page and "{" not in page.split("<main")[1]
         assert page.count("<circle") - 1 == 2 * m["all"]  # two sizes of the graph, and the sun of the header

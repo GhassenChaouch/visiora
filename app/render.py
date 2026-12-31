@@ -23,7 +23,7 @@ log = logging.getLogger("uvicorn.error")
 
 def look(url: str):
     """Measurements and screenshots, or None when the page cannot be opened."""
-    env = {k: v for k, v in os.environ.items() if not k.startswith(("VISIORA_", "ANTHROPIC_"))}
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("VISIOORA_", "ANTHROPIC_"))}
     env["PYTHONIOENCODING"] = "utf-8"
     with browsers:
         process = subprocess.Popen([sys.executable, "-m", "app.render", url], cwd=Path(__file__).parent.parent, env=env,

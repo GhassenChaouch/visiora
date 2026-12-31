@@ -1,4 +1,4 @@
-"""Visiora's three languages.
+"""Visioora's three languages.
 
 fr.py is the reference. en.py and tn.py (Tunisian darja, Arabic letters) hold the same names and keys.
 pages.py translates the sentences written in the templates.

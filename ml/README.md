@@ -1,8 +1,8 @@
-# What Visiora learns from your posters
+# What Visioora learns from your posters
 
 1. Put posters that look **modern and attractive** in `data/human`.
 2. Put posters with the look to **avoid** (crowded, generic AI style) in `data/ai`.
-3. Run `.venv\Scripts\python ml/train_style.py`, then restart Visiora.
+3. Run `.venv\Scripts\python ml/train_style.py`, then restart Visioora.
 
 It remembers the posters it has read, so only new or changed ones take time.
 The script prints how many posters it judges correctly without having seen them, and marks the ones on the wrong side.

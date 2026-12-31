@@ -14,7 +14,7 @@ from . import fetcher
 MAX_PAGES = 20
 BUDGET_SECONDS = 25
 WORKERS = 4
-ROBOT_NAME = "VisioraAudit"
+ROBOT_NAME = "VisiooraAudit"
 
 SKIP = re.compile(
     r"\.(jpe?g|png|gif|webp|avif|svg|ico|pdf|zip|rar|docx?|xlsx?|pptx?|mp[34]|avi|mov|css|js|json|xml|txt|woff2?)$"

@@ -6,7 +6,7 @@
   <form method="post" action="/rapport/{{ audit_id }}?lang={{ L.code }}#contact" id="contact">
     <label for="wa">WhatsApp</label><input id="wa" name="whatsapp" type="tel" dir="ltr" autocomplete="tel" placeholder="20 123 456" value="{{ form.whatsapp or '' }}">
     <label for="em">{{ t("ou e-mail") }}</label><input id="em" name="email" type="email" dir="ltr" autocomplete="email" placeholder="{{ t("vous@exemple.tn") }}" value="{{ form.email or '' }}">
-    <label class="check"><input type="checkbox" name="consent" value="1" required> {{ t("J'accepte que Visiora me contacte au sujet de ce rapport.") }}</label>
+    <label class="check"><input type="checkbox" name="consent" value="1" required> {{ t("J'accepte que Visioora me contacte au sujet de ce rapport.") }}</label>
     {% if error and not wants %}<p class="error" role="alert">{{ error }}</p>{% endif %}
     <button>{{ t("Voir le rapport complet") }}</button>
   </form>

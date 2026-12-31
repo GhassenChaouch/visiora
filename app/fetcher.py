@@ -16,7 +16,7 @@ import httpx
 MAX_BYTES = 3_000_000
 MAX_REDIRECTS = 5
 MAX_SECONDS = 20
-USER_AGENT = "Mozilla/5.0 (compatible; VisioraAudit/1.0)"
+USER_AGENT = "Mozilla/5.0 (compatible; VisiooraAudit/1.0)"
 
 
 class FetchError(Exception):

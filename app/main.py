@@ -1,4 +1,4 @@
-"""Visiora web app. Run: python run.py"""
+"""Visioora web app. Run: python run.py"""
 import base64
 import json
 import logging
@@ -27,16 +27,16 @@ from .fetcher import FetchError
 from .locales import LANGUAGES, fr
 
 BASE = Path(__file__).parent
-DB = Path(os.environ.get("VISIORA_DB", BASE.parent / "data" / "visiora.db"))
-AUDITS_PER_HOUR = int(os.environ.get("VISIORA_AUDITS_PER_HOUR", "10"))
+DB = Path(os.environ.get("VISIOORA_DB", BASE.parent / "data" / "visioora.db"))
+AUDITS_PER_HOUR = int(os.environ.get("VISIOORA_AUDITS_PER_HOUR", "10"))
 FREE_PROBLEMS = 3
 # For building and testing only: every report shows all its problems. Never set this online.
-SHOW_ALL = os.environ.get("VISIORA_SHOW_ALL") == "1"
+SHOW_ALL = os.environ.get("VISIOORA_SHOW_ALL") == "1"
 # Public portfolio demo: full reports straight away, and no contact is asked for or stored.
-DEMO = os.environ.get("VISIORA_DEMO") == "1"
+DEMO = os.environ.get("VISIOORA_DEMO") == "1"
 # Set to 1 only behind a host that adds the visitor's address at the end of X-Forwarded-For (Azure Container Apps does).
-BEHIND_PROXY = os.environ.get("VISIORA_BEHIND_PROXY") == "1"
-AI_PER_DAY = int(os.environ.get("VISIORA_AI_PER_DAY", "20"))
+BEHIND_PROXY = os.environ.get("VISIOORA_BEHIND_PROXY") == "1"
+AI_PER_DAY = int(os.environ.get("VISIOORA_AI_PER_DAY", "20"))
 STATUSES = {"new": "Nouveau", "contacted": "Contacté", "won": "Client", "lost": "Perdu"}
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -80,7 +80,7 @@ templates.env.filters["hue"] = hue
 templates.env.globals["designer"] = project.DESIGNER
 templates.env.globals["demo"] = lambda: DEMO
 basic = HTTPBasic()
-running = BoundedSemaphore(int(os.environ.get("VISIORA_PARALLEL_AUDITS", "3")))
+running = BoundedSemaphore(int(os.environ.get("VISIOORA_PARALLEL_AUDITS", "3")))
 recent, recent_lock = defaultdict(deque), Lock()
 
 
@@ -142,7 +142,7 @@ async def protect(request: Request, call_next):
 
 
 def owner(credentials: HTTPBasicCredentials = Depends(basic)):
-    password = os.environ.get("VISIORA_PASSWORD", "")
+    password = os.environ.get("VISIOORA_PASSWORD", "")
     if not password or not secrets.compare_digest(credentials.password.encode(), password.encode()):
         raise HTTPException(401, headers={"WWW-Authenticate": "Basic"})
 

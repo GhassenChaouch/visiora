@@ -47,8 +47,8 @@
     <details><summary>{{ t("Pourquoi est-ce gratuit ?") }}</summary><p>{{ t("Nous vendons des affiches, des sites et des plans marketing. Le test vous aide à savoir si vous en avez besoin. Rien ne vous oblige à acheter.") }}</p></details>
     <details><summary>{{ t("Que devient mon image ?") }}</summary><p>{{ t("Une copie est gardée pour afficher votre rapport.") }}{% if ai_on %} {{ t("Elle est aussi envoyée à un service d'IA (Anthropic) pour l'analyse.") }}{% endif %} {{ t("Toute personne qui a le lien du rapport peut le voir.") }}</p></details>
     {% if not demo() %}<details><summary>{{ t("Faut-il laisser un numéro ?") }}</summary><p>{{ t("Non, pas pour voir votre note et les premiers problèmes. Nous demandons un contact pour ouvrir le rapport complet.") }}</p></details>{% endif %}
-    <details><summary>{{ t("Visiora lit-il les affiches en arabe ?") }}</summary><p>{{ t("Pas encore. Il lit le français et l'anglais. S'il ne peut pas lire un texte, votre rapport vous le dit.") }}</p></details>
-    <details><summary>{{ t("La note dit-elle si mon affiche est belle ?") }}</summary><p>{{ t("Pas tout à fait. Visiora compare le texte, l'espace, les détails et les couleurs avec des affiches modernes. Une affiche simple peut avoir une bonne note sans être belle.") }}</p></details>
+    <details><summary>{{ t("Visioora lit-il les affiches en arabe ?") }}</summary><p>{{ t("Pas encore. Il lit le français et l'anglais. S'il ne peut pas lire un texte, votre rapport vous le dit.") }}</p></details>
+    <details><summary>{{ t("La note dit-elle si mon affiche est belle ?") }}</summary><p>{{ t("Pas tout à fait. Visioora compare le texte, l'espace, les détails et les couleurs avec des affiches modernes. Une affiche simple peut avoir une bonne note sans être belle.") }}</p></details>
   </div>
 </section>
 {% with kind = "poster", watching = waiting.poster, advice = waiting.advice %}{% include "_wait.html" %}{% endwith %}

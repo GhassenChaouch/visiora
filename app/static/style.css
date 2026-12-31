@@ -59,7 +59,10 @@ label { font-weight: 600; }
 
 /* Header */
 .top { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px 24px; padding: 18px var(--edge); }
-.brand { font-size: 1.65rem; font-weight: 900; letter-spacing: -.05em; text-decoration: none; }
+.brand { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.65rem; text-decoration: none; }
+.logo { display: block; width: auto; height: .66em; }
+.logo .from { stop-color: var(--g); }
+.logo .to { stop-color: var(--g2); }
 .tests { display: flex; gap: 4px; }
 .tests a { padding: 9px 14px; border-radius: 99px; font-weight: 600; text-decoration: none; }
 :lang(fr) .tests a, :lang(en) .tests a { font-size: .92rem; letter-spacing: .03em; text-transform: uppercase; }
@@ -366,8 +369,8 @@ pre { overflow: auto; margin: 10px 0 0; padding: 18px; border-radius: 14px; back
 .inline { display: flex; gap: 8px; }
 .inline select { min-height: 44px; width: auto; padding: 6px 12px; }
 
-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 36px; margin-top: var(--gap); padding: 48px var(--edge); border-top: 1px solid var(--line); background: var(--panel); }
-footer .brand { font-size: 2.3rem; }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: var(--gap); padding: 48px var(--edge); border-top: 1px solid var(--line); background: var(--panel); }
+footer .brand { font-size: 2.05rem; }
 footer p { color: var(--soft); }
 footer nav a { font-weight: 600; text-decoration: none; }
 footer nav a:hover { color: var(--link); text-decoration: underline; }
@@ -416,18 +419,18 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-inline-start:
   footer nav { margin-inline-start: 0; }
 }
 @media (max-width: 560px) {
-  .top { column-gap: 7px; }
-  .top .brand { font-size: 1.45rem; }
+  .top { column-gap: 6px; padding-inline: 16px; }
+  .top .brand { font-size: 1.34rem; }
   .langs { padding: 3px; }
-  .langs a { min-width: 36px; padding-inline: 8px; }
+  .langs a { min-width: 33px; padding-inline: 6px; font-size: .9rem; }
   .theme { width: 44px; height: 44px; }
   .stack { min-height: 44px; padding: 4px 13px; font-size: .92rem; text-align: center; }
   .stack span { width: min-content; }
   .stack svg { display: none; }
 }
 @media (max-width: 385px) {
-  .top { column-gap: 5px; padding-inline: 14px; }
-  .top .brand { font-size: 1.35rem; }
+  .top { column-gap: 5px; padding-inline: 12px; }
+  .top .brand { font-size: 1.26rem; }
   .langs a { min-width: 33px; padding-inline: 5px; font-size: .88rem; }
   .stack { padding-inline: 10px; }
 }

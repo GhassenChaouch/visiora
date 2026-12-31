@@ -1,4 +1,4 @@
-# Tests Visiora, then builds the package that Azure runs: ghcr.io/ghassenchaouch/visiora
+# Tests Visioora, then builds the package that Azure runs: ghcr.io/ghassenchaouch/visioora
 name: Package
 on:
   push:
@@ -11,13 +11,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t visiora .
+      - run: docker build -t visioora .
       - name: Run the tests inside the package
-        run: docker run --rm -v "$PWD/tests:/srv/tests:ro" -v "$PWD/ml:/srv/ml:ro" -v "$PWD/examples:/srv/examples:ro" visiora python -m pytest -q -p no:cacheprovider
+        run: docker run --rm -v "$PWD/tests:/srv/tests:ro" -v "$PWD/ml:/srv/ml:ro" -v "$PWD/examples:/srv/examples:ro" visioora python -m pytest -q -p no:cacheprovider
       - name: Publish
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           for tag in latest "${{ github.sha }}"; do
-            docker tag visiora "ghcr.io/ghassenchaouch/visiora:$tag"
-            docker push "ghcr.io/ghassenchaouch/visiora:$tag"
+            docker tag visioora "ghcr.io/ghassenchaouch/visioora:$tag"
+            docker push "ghcr.io/ghassenchaouch/visioora:$tag"
           done

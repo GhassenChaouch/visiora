@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ t("Votre affiche") }} : {{ r.total }}/10 | Visiora{% endblock %}
+{% block title %}{{ t("Votre affiche") }} : {{ r.total }}/10 | Visioora{% endblock %}
 {% block nav %}<nav class="tests"><a href="/affiche">{{ t("Tester une autre affiche") }}</a></nav>{% endblock %}
 {% block tone %}poster{% endblock %}
 {% block main %}
@@ -44,7 +44,7 @@
     <input type="hidden" name="wants" value="designer">
     <label for="hwa">WhatsApp</label><input id="hwa" name="whatsapp" type="tel" dir="ltr" autocomplete="tel" placeholder="20 123 456" value="{{ form.whatsapp or '' }}">
     <label for="hem">{{ t("ou e-mail") }}</label><input id="hem" name="email" type="email" dir="ltr" autocomplete="email" placeholder="{{ t("vous@exemple.tn") }}" value="{{ form.email or '' }}">
-    <label class="check"><input type="checkbox" name="consent" value="1" required> {{ t("J'accepte que Visiora me contacte au sujet de cette affiche.") }}</label>
+    <label class="check"><input type="checkbox" name="consent" value="1" required> {{ t("J'accepte que Visioora me contacte au sujet de cette affiche.") }}</label>
     {% if error and wants %}<p class="error" role="alert">{{ error }}</p>{% endif %}
     <div class="choices"><button>{{ t("Envoyer ma demande") }}</button>{% else %}<div class="choices">{% endif %}<button type="button" class="quiet" data-close>{{ t("Fermer") }}</button></div>
     <p>{% if demo() %}{{ t("Écrivez-lui sur Facebook :") }}{% else %}{{ t("Ou écrivez-lui sur Facebook :") }}{% endif %} <a href="{{ designer }}" target="_blank" rel="noopener">Zina Creative Agency</a></p>

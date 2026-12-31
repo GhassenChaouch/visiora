@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{{ t("Test gratuit de votre affiche et de votre site") }} | Visiora{% endblock %}</title>
+  <title>{% block title %}{{ t("Test gratuit de votre affiche et de votre site") }} | Visioora{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ t("Testez votre affiche, votre site ou votre visibilité. Une note sur 10 et les premières choses à corriger. Gratuit, pour les commerces en Tunisie.") }}{% endblock %}">
   <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
   <link rel="preload" href="/static/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,13 +14,13 @@
 <body class="t-{% block tone %}home{% endblock %}" data-text='{{ {"heavy": t("Cette image dépasse 10 Mo. Choisissez-en une plus légère.")|string, "change": t("Changer d'affiche")|string, "code": L.code, "fill": t("Remplissez ce champ.")|string, "answer": t("Choisissez une réponse.")|string, "image": L.ERRORS.no_image, "consent": L.ERRORS.consent, "contact": L.ERRORS.contact, "cut": t("La connexion a été coupée. Réessayez.")|string, "progress": t("Réponses : {done} sur {all}", done="{done}", all="{all}")|string}|tojson }}'>
   <a class="skip" href="#contenu">{{ t("Aller au contenu") }}</a>
   <header class="top">
-    <a class="brand" href="/">Visiora</a>
+    <a class="brand" href="/" aria-label="Visioora">{% with run = false %}{% include "_logo.html" %}{% endwith %}</a>
     {% block nav %}<nav class="tests" aria-label="{{ t("Les tests") }}">{% for path, label in (("/affiche", t("Affiche")), ("/site", t("Site web")), ("/visibilite", t("Visibilité"))) %}<a href="{{ path }}"{% if request.url.path == path %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>{% endblock %}
     {% block langs %}<nav class="langs" aria-label="{{ t("Langue") }}">{% for code, name, html, short in languages %}<a href="{{ here }}?lang={{ code }}" hreflang="{{ html }}" lang="{{ html }}" data-lang aria-label="{{ name }}"{% if code == L.code %} aria-current="true"{% endif %}>{{ short }}</a>{% endfor %}</nav>{% endblock %}
     {% if not request.url.path.startswith("/atelier") %}<a class="stack" href="/projet" lang="en" dir="ltr"{% if request.url.path == "/projet" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 13.500 21 18l-9 4.500L3 18z"/><path d="M12 7.500 21 12l-9 4.500L3 12z"/><path d="M12 1.500 21 6l-9 4.500L3 6z"/></svg><span>Tech stack</span></a>{% endif %}
     <a class="theme" href="{{ here }}?theme={{ "light" if theme == "dark" else "dark" }}" data-theme-switch data-dark="{{ t("Passer en mode sombre") }}" data-light="{{ t("Passer en mode clair") }}" aria-label="{{ t("Passer en mode clair") if theme == "dark" else t("Passer en mode sombre") }}"><svg class="sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg><svg class="moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></a>
   </header>
   <main id="contenu">{% block main %}{% endblock %}</main>
-  {% block foot %}<footer><a class="brand hue" href="/">Visiora</a><p>{{ t("Tests gratuits pour les commerces en Tunisie.") }}</p><nav aria-label="{{ t("Pied de page") }}"><a href="/affiche">{{ t("Tester une affiche") }}</a><a href="/site">{{ t("Tester un site") }}</a><a href="/visibilite">{{ t("Faire le test de visibilité") }}</a><a href="/projet">{{ t("Comment ça marche") }}</a></nav></footer>{% endblock %}
+  {% block foot %}<footer><a class="brand" href="/" aria-label="Visioora">{% with run = true %}{% include "_logo.html" %}{% endwith %}</a><p>{{ t("Tests gratuits pour les commerces en Tunisie.") }}</p><nav aria-label="{{ t("Pied de page") }}"><a href="/affiche">{{ t("Tester une affiche") }}</a><a href="/site">{{ t("Tester un site") }}</a><a href="/visibilite">{{ t("Faire le test de visibilité") }}</a><a href="/projet">{{ t("Comment ça marche") }}</a></nav></footer>{% endblock %}
 </body>
 </html>

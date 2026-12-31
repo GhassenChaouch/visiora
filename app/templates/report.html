@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% macro score(s) %}{% if s is not none %}<bdi>{{ s }}/10</bdi>{% else %}–{% endif %}{% endmacro %}
-{% block title %}{{ r.host }} : {{ r.total }}/10 | Visiora{% endblock %}
+{% block title %}{{ r.host }} : {{ r.total }}/10 | Visioora{% endblock %}
 {% block nav %}<nav class="tests"><a href="/site">{{ t("Tester un autre site") }}</a></nav>{% endblock %}
 {% block tone %}site{% endblock %}
 {% block main %}

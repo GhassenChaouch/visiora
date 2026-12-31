@@ -1,4 +1,4 @@
-# Online version of Visiora. Settings are explained in README.md, "Put it online".
+# Online version of Visioora. Settings are explained in README.md, "Put it online".
 FROM python:3.10-slim-bookworm
 
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PLAYWRIGHT_BROWSERS_PATH=/opt/browsers
@@ -14,8 +14,8 @@ RUN playwright install --with-deps --only-shell chromium && rm -rf /var/lib/apt/
 COPY app ./app
 
 # The site never runs as root. Reports live in /srv/data and are lost when the container is replaced.
-RUN useradd --create-home visiora && mkdir data && chown visiora data
-USER visiora
+RUN useradd --create-home visioora && mkdir data && chown visioora data
+USER visioora
 
 EXPOSE 8000
 ENTRYPOINT ["tini", "--"]

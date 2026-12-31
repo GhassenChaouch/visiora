@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Préparer l'échange | Visiora{% endblock %}
+{% block title %}Préparer l'échange | Visioora{% endblock %}
 {% block nav %}<a href="/atelier">Retour à l'atelier</a>{% endblock %}
 {% block foot %}{% endblock %}
 {% block langs %}{% endblock %}
@@ -8,7 +8,7 @@
 <p>{% if r.activity %}{{ r.activity }}. {% endif %}<a href="/rapport/{{ audit_id }}">Voir le rapport client</a></p>
 {% if problems %}
 <article class="fix"><h2>Premier message</h2><div class="codehead"><h3>À relire puis copier</h3><button type="button" data-copy="message">Copier</button></div>
-<pre id="message" tabindex="0">Bonjour, c'est Visiora. Merci d'avoir fait le test pour {{ r.name }} : votre score est de {{ r.total }}/10.
+<pre id="message" tabindex="0">Bonjour, c'est Visioora. Merci d'avoir fait le test pour {{ r.name }} : votre score est de {{ r.total }}/10.
 Le premier point à regarder : {{ problems[0].title }}.
 {{ problems[0].step }}
 Voulez-vous que l'on en parle ensemble ?</pre></article>

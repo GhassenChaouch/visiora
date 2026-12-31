@@ -6,7 +6,7 @@ from math import hypot
 
 from . import style
 
-GITHUB = "https://github.com/GhassenChaouch/visiora"
+GITHUB = "https://github.com/GhassenChaouch/visioora"
 LINKEDIN = "https://www.linkedin.com/in/ghassen-chaouch-537b98198/"
 DESIGNER = "https://www.facebook.com/zina.creative.agency"  # Zina Creative Agency, the partner who designs
 EMAILS = ("ghassen.chaouch.26@gmail.com", "chaouch.ghassen@esprit.tn")
@@ -52,15 +52,15 @@ def numbers(code: str = "en"):
 
 WORDS = {
     "en": {
-        "title": "How Visiora works", "about": "The machine learning, the technologies and the results behind Visiora, a project by Ghassen Chaouch.",
-        "lead": "Visiora scores posters, websites and online visibility for small businesses in Tunisia. The poster style score comes from a machine learning model trained on {all} posters.",
-        "code": "See the code on GitHub", "try": "Try Visiora", "by": "A project by Ghassen Chaouch, final-year student at ESPRIT",
+        "title": "How Visioora works", "about": "The machine learning, the technologies and the results behind Visioora, a project by Ghassen Chaouch.",
+        "lead": "Visioora scores posters, websites and online visibility for small businesses in Tunisia. The poster style score comes from a machine learning model trained on {all} posters.",
+        "code": "See the code on GitHub", "try": "Try Visioora", "by": "A project by Ghassen Chaouch, final-year student at ESPRIT",
         "tested": "{right} of {all} unseen posters judged correctly", "human": "Modern posters: {right} of {all} right", "ai": "Crowded posters: {right} of {all} right",
         "plot": "Style score given to each poster by a model that had not seen it",
         "dots": "Each dot is a poster, placed at its style score. Hollow dots are mistakes: they fell on the wrong side of 50%.",
         "idea": "The idea",
         "idea_text": ("Many posters look AI-generated and unprofessional. They put people off, and the business can lose customers.",
-                      "Visiora shows what makes a poster look that way and what to fix. When it needs a professional, Zina Creative Agency can design a new one."),
+                      "Visioora shows what makes a poster look that way and what to fix. When it needs a professional, Zina Creative Agency can design a new one."),
         "journey": "What happens to a poster",
         "steps": (("Clean the image", "Check the file, turn it the right way up and make a light copy.", "Pillow"),
                   ("Read the text", "Three deep learning networks find each line, check its direction and read it.", "RapidOCR"),
@@ -75,7 +75,7 @@ WORDS = {
         "test": "How it was tested", "how": "Hide one poster, train on the others, then score the hidden one. Repeat for all {all}.",
         "base": "For comparison, always giving the same answer would get {most} of {all}.",
         "site": "How it checks a website",
-        "site_text": ("Visiora reads up to 20 pages, then opens the home page in a real browser, at phone and computer size. It checks what Google and AI search can read, the design, the contact details and basic security.",
+        "site_text": ("Visioora reads up to 20 pages, then opens the home page in a real browser, at phone and computer size. It checks what Google and AI search can read, the design, the contact details and basic security.",
                       "It only looks at what any visitor can see. It never tries to break in."),
         "built": "Built with",
         "tools": (("Machine learning", "NumPy. The logistic regression, its training and its test are written without a ready-made ML library."),
@@ -90,15 +90,15 @@ WORDS = {
                "I had the idea, chose the example posters and made the product decisions."),
     },
     "fr": {
-        "title": "Comment fonctionne Visiora", "about": "Le machine learning, les technologies et les résultats de Visiora, un projet de Ghassen Chaouch.",
-        "lead": "Visiora note les affiches, les sites et la visibilité en ligne des petits commerces en Tunisie. La note de style des affiches vient d'un modèle de machine learning entraîné sur {all} affiches.",
-        "code": "Voir le code sur GitHub", "try": "Essayer Visiora", "by": "Un projet de Ghassen Chaouch, étudiant en dernière année à ESPRIT",
+        "title": "Comment fonctionne Visioora", "about": "Le machine learning, les technologies et les résultats de Visioora, un projet de Ghassen Chaouch.",
+        "lead": "Visioora note les affiches, les sites et la visibilité en ligne des petits commerces en Tunisie. La note de style des affiches vient d'un modèle de machine learning entraîné sur {all} affiches.",
+        "code": "Voir le code sur GitHub", "try": "Essayer Visioora", "by": "Un projet de Ghassen Chaouch, étudiant en dernière année à ESPRIT",
         "tested": "{right} affiches sur {all} bien jugées sans avoir été vues", "human": "Affiches modernes : {right} sur {all}", "ai": "Affiches chargées : {right} sur {all}",
         "plot": "Note de style donnée à chaque affiche par un modèle qui ne l'avait pas vue",
         "dots": "Chaque point est une affiche, placée à sa note de style. Les points vides sont des erreurs : ils tombent du mauvais côté des 50 %.",
         "idea": "L'idée",
         "idea_text": ("Beaucoup d'affiches semblent faites par une IA et manquent de professionnalisme. Elles n'inspirent pas confiance, et le commerce peut perdre des clients.",
-                      "Visiora montre ce qui donne cette impression et ce qu'il faut corriger. S'il faut un professionnel, Zina Creative Agency peut créer une nouvelle affiche."),
+                      "Visioora montre ce qui donne cette impression et ce qu'il faut corriger. S'il faut un professionnel, Zina Creative Agency peut créer une nouvelle affiche."),
         "journey": "Le parcours d'une affiche",
         "steps": (("Préparer l'image", "Vérifier le fichier, le remettre à l'endroit et en faire une copie légère.", "Pillow"),
                   ("Lire le texte", "Trois réseaux de deep learning trouvent chaque ligne, vérifient son sens et la lisent.", "RapidOCR"),
@@ -113,7 +113,7 @@ WORDS = {
         "test": "Comment il a été testé", "how": "Cacher une affiche, entraîner le modèle sur les autres, puis noter l'affiche cachée. Recommencer pour les {all}.",
         "base": "Pour comparer : toujours donner la même réponse en réussirait {most} sur {all}.",
         "site": "Comment il teste un site",
-        "site_text": ("Visiora lit jusqu'à 20 pages, puis ouvre l'accueil dans un vrai navigateur, au format téléphone et ordinateur. Il vérifie ce que Google et les IA peuvent lire, le design, les contacts et la sécurité de base.",
+        "site_text": ("Visioora lit jusqu'à 20 pages, puis ouvre l'accueil dans un vrai navigateur, au format téléphone et ordinateur. Il vérifie ce que Google et les IA peuvent lire, le design, les contacts et la sécurité de base.",
                       "Il regarde seulement ce que tout visiteur peut voir. Il n'essaie jamais de forcer un accès."),
         "built": "Les technologies",
         "tools": (("Machine learning", "NumPy. La régression logistique, son entraînement et son test sont écrits sans bibliothèque de ML toute faite."),

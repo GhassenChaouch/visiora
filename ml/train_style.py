@@ -1,6 +1,6 @@
 """Learn the modern style from ml/data/human and ml/data/ai. Run: python ml/train_style.py
 
-Run it again whenever you add or remove posters, then restart Visiora.
+Run it again whenever you add or remove posters, then restart Visioora.
 Posters already read are remembered in data/.measured.json, so only new ones take time.
 """
 import hashlib
@@ -98,7 +98,7 @@ def main():
     # Shown on the page /projet.
     model["unseen"] = {name: sorted(int(s) for s, good in zip(unseen, y) if good == side) for name, side in (("human", True), ("ai", False))}
     style.MODEL.write_text(json.dumps(model, indent=1), encoding="utf-8")
-    print("Weights:", {n: round(w, 2) for n, w in zip(style.FEATURES, model["weights"])}, "\nExamples:", model["examples"], "\nDone. Restart Visiora to use it.")
+    print("Weights:", {n: round(w, 2) for n, w in zip(style.FEATURES, model["weights"])}, "\nExamples:", model["examples"], "\nDone. Restart Visioora to use it.")
 
 
 if __name__ == "__main__":
