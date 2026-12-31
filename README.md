@@ -1,6 +1,8 @@
 # Visioora
 Free audit tool for small businesses in Tunisia. It checks a poster, a website or a business's online visibility, gives a score out of 10 and shows what to fix first. In French, English and Tunisian darja.
 
+**[Try the live demo](https://visioora.nicecoast-d4e259fe.spaincentral.azurecontainerapps.io/?lang=en)** (the first page can take a moment to open while the site wakes up)
+
 ![Home page: choose to check a poster, a website or your visibility](docs/home.webp)
 
 **Poster check.** Reads the text, looks for a missing contact or price, and compares the style with modern posters.
@@ -51,7 +53,8 @@ On Azure Container Apps: image `ghcr.io/ghassenchaouch/visioora:latest`, port 80
 |---|---|---|
 | `VISIOORA_DEMO` | `1` | Full reports straight away, no contact asked for or stored |
 | `VISIOORA_BEHIND_PROXY` | `1` | Counts the hourly limit per visitor. Only where the host adds the visitor's address at the end of `X-Forwarded-For`, as Azure does |
-| `VISIOORA_PARALLEL_AUDITS` | `1` | One test at a time, to stay within the memory |
+| `VISIOORA_PARALLEL_AUDITS` | `2` | Two tests at a time, to stay within the memory |
+| `VISIOORA_AUDITS_PER_HOUR` | `30` | Tests per hour for each visitor. People in one office often share an address |
 | `VISIOORA_PASSWORD` | a secret | Opens `/atelier`. Without it, the dashboard stays locked |
 
 Reports are erased when the copy stops, so this setup is for a demo, not for real customers.
